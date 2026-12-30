@@ -245,7 +245,7 @@ export const appointmentService = {
   async cancelAppointment(id: string, auth = true): Promise<Appointment> {
     try {
       console.log(`📡 Cancelling appointment: ${id}`);
-      const response = await api.delete(`/appointments/${id}/cancel`, auth);
+      const response = await api.post(`/appointments/${id}/cancel`, {}, auth);
       console.log('📊 Cancel appointment response:', response);
       
       if (isApiSuccess(response)) {

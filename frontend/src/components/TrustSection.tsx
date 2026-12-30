@@ -3,6 +3,8 @@
 
 import { useLanguage } from "@/contexts/LanguageProvider";
 import { Stethoscope, Microscope, Shield, Heart } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 
 export function TrustSection() {
   const { t } = useLanguage();
@@ -42,10 +44,10 @@ export function TrustSection() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider border border-primary/20 mb-4">
+          <Badge variant="secondary" className="mb-4 gap-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider">
             <Heart className="w-3.5 h-3.5" />
             <span>Why Choose Afilas</span>
-          </div>
+          </Badge>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
             {t("values.headline")}
           </h2>
@@ -56,22 +58,24 @@ export function TrustSection() {
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
-              <div
+              <Card
                 key={index}
-                className={`group bg-card border ${feature.border} rounded-2xl p-6 sm:p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-2`}
+                className={`group p-6 sm:p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${feature.border}`}
               >
-                <div
-                  className={`w-14 h-14 rounded-xl ${feature.iconBg} flex items-center justify-center mb-6`}
-                >
-                  <Icon className={`w-7 h-7 ${feature.color}`} />
-                </div>
-                <h3 className={`text-xl font-bold ${feature.color} mb-3`}>
-                  {feature.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
+                <CardContent className="p-0">
+                  <div
+                    className={`w-14 h-14 rounded-xl ${feature.iconBg} flex items-center justify-center mb-6`}
+                  >
+                    <Icon className={`w-7 h-7 ${feature.color}`} />
+                  </div>
+                  <h3 className={`text-xl font-bold ${feature.color} mb-3`}>
+                    {feature.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {feature.description}
+                  </p>
+                </CardContent>
+              </Card>
             );
           })}
         </div>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageProvider";
 import { Award, Zap, Heart } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 
 // ============================================================
 // CUSTOM HOOK: Detect if element is in viewport
@@ -79,7 +80,7 @@ export function ValueProposition() {
             const delay = idx * 150;
 
             return (
-              <div
+              <Card
                 key={idx}
                 className={`text-center space-y-4 transition-all duration-700 ease-out ${
                   isInView
@@ -88,18 +89,20 @@ export function ValueProposition() {
                 }`}
                 style={{ transitionDelay: `${delay}ms` }}
               >
-                <div className="flex justify-center">
-                  <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <Icon className="w-8 h-8 text-primary" />
+                <CardContent className="p-6">
+                  <div className="flex justify-center">
+                    <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <Icon className="w-8 h-8 text-primary" />
+                    </div>
                   </div>
-                </div>
-                <h3 className="text-xl font-bold text-foreground">
-                  {t(feature.titleKey)}
-                </h3>
-                <p className="text-foreground/70 leading-relaxed">
-                  {t(feature.descKey)}
-                </p>
-              </div>
+                  <h3 className="text-xl font-bold text-foreground mt-4">
+                    {t(feature.titleKey)}
+                  </h3>
+                  <p className="text-foreground/70 leading-relaxed">
+                    {t(feature.descKey)}
+                  </p>
+                </CardContent>
+              </Card>
             );
           })}
         </div>

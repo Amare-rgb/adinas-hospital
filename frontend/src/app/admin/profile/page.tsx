@@ -42,7 +42,7 @@ export default function MyProfile() {
     <div className="flex justify-end">
       <div className={`w-full max-w-md rounded-xl shadow-sm border overflow-hidden transition-colors duration-300
         ${isDark 
-          ? 'bg-gray-800 border-gray-700 shadow-[#4A5BCC]/10' 
+          ? 'bg-gray-800 border-gray-700 shadow-[#2DD4BF]/10' 
           : 'bg-white border-gray-200 shadow-lg'}`}>
         
         {/* Header with My Profile title - With dark mode support */}

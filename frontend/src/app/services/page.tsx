@@ -78,15 +78,15 @@ const getServiceIcon = (category: string | null, name: string) => {
 
 const getServiceColor = (category: string | null, name: string) => {
   const lower = (category || name).toLowerCase();
-  if (lower.includes('cardio') || lower.includes('heart')) return '#2A3380';
-  if (lower.includes('brain') || lower.includes('neuro')) return '#0EA5E9';
+  if (lower.includes('cardio') || lower.includes('heart')) return '#0F766E';
+  if (lower.includes('brain') || lower.includes('neuro')) return '#0369A1';
   if (lower.includes('bone') || lower.includes('ortho')) return '#10B981';
   if (lower.includes('pediatric') || lower.includes('baby') || lower.includes('child')) return '#F59E0B';
   if (lower.includes('eye') || lower.includes('ophthalm')) return '#8B5CF6';
   if (lower.includes('dental') || lower.includes('dent')) return '#EC4899';
   if (lower.includes('lab') || lower.includes('diagnostic')) return '#3B82F6';
   if (lower.includes('pharmacy') || lower.includes('pill') || lower.includes('drug')) return '#14B8A6';
-  return '#2A3380';
+  return '#0F766E';
 };
 
 const formatCurrency = (amount: number | null) => {
@@ -116,8 +116,8 @@ function ServiceCard({ service }: { service: Service }) {
       href={`/services/${service.id}`}
       className={`group rounded-xl border overflow-hidden transition-all duration-300 hover:-translate-y-1
         ${isDark 
-          ? 'bg-gray-800 border-gray-700 hover:border-[#4A5BCC]/30 hover:shadow-[#4A5BCC]/20 hover:shadow-xl' 
-          : 'bg-white border-gray-200 hover:border-[#2A3380]/30 hover:shadow-xl'}`}
+          ? 'bg-gray-800 border-gray-700 hover:border-[#2DD4BF]/30 hover:shadow-[#2DD4BF]/20 hover:shadow-xl' 
+          : 'bg-white border-gray-200 hover:border-[#0F766E]/30 hover:shadow-xl'}`}
     >
       {/* Image */}
       <div className={`relative h-48 overflow-hidden ${isDark ? 'bg-gray-700' : 'bg-gray-100'}`}>
@@ -162,8 +162,8 @@ function ServiceCard({ service }: { service: Service }) {
         {/* Icon Badge */}
         <div className={`absolute top-3 right-3 w-10 h-10 rounded-full backdrop-blur-sm shadow-md flex items-center justify-center
           ${isDark 
-            ? 'bg-gray-800/90 text-[#4A5BCC]' 
-            : 'bg-white/90 text-[#2A3380]'}`}>
+            ? 'bg-gray-800/90 text-[#2DD4BF]' 
+            : 'bg-white/90 text-[#0F766E]'}`}>
           {icon}
         </div>
       </div>
@@ -180,7 +180,7 @@ function ServiceCard({ service }: { service: Service }) {
         {/* Price */}
         <div className={`flex items-center justify-between mt-4 pt-4 border-t ${isDark ? 'border-gray-700' : 'border-gray-100'}`}>
           <div>
-            <p className={`text-sm font-bold ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`}>
+            <p className={`text-sm font-bold ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`}>
               {formatCurrency(service.price)}
             </p>
             <p className={`text-[10px] ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
@@ -189,8 +189,8 @@ function ServiceCard({ service }: { service: Service }) {
           </div>
           <div className={`text-sm font-medium transition-colors
             ${isDark 
-              ? 'text-[#4A5BCC] group-hover:text-[#5B6BD8]' 
-              : 'text-[#2A3380] group-hover:text-[#0EA5E9]'}`}>
+              ? 'text-[#2DD4BF] group-hover:text-[#5EEAD4]' 
+              : 'text-[#0F766E] group-hover:text-[#0369A1]'}`}>
             Learn More →
           </div>
         </div>
@@ -284,7 +284,7 @@ function ServicesContent() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-16">
-        <Loader2 className={`w-12 h-12 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} animate-spin`} />
+        <Loader2 className={`w-12 h-12 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} animate-spin`} />
         <p className={`text-sm mt-4 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
           Loading services...
         </p>
@@ -299,7 +299,7 @@ function ServicesContent() {
         <p className={`text-sm ${isDark ? 'text-red-400' : 'text-red-500'}`}>{error}</p>
         <button 
           onClick={() => window.location.reload()} 
-          className={`mt-4 ${isDark ? 'text-[#4A5BCC] hover:text-[#5B6BD8]' : 'text-[#2A3380] hover:underline'}`}
+          className={`mt-4 ${isDark ? 'text-[#2DD4BF] hover:text-[#5EEAD4]' : 'text-[#0F766E] hover:underline'}`}
         >
           Try Again
         </button>
@@ -320,12 +320,12 @@ function ServicesContent() {
            ========================================================================== */}
         <section className={`relative overflow-hidden border-b transition-colors duration-300 py-12 sm:py-16 px-4 sm:px-6 lg:px-8
           ${isDark 
-            ? 'bg-gradient-to-b from-[#4A5BCC]/10 via-gray-900 to-gray-900 border-gray-700' 
-            : 'bg-gradient-to-b from-[#2A3380]/10 via-background to-background border-border/50'}`}>
+            ? 'bg-gradient-to-b from-[#2DD4BF]/10 via-gray-900 to-gray-900 border-gray-700' 
+            : 'bg-gradient-to-b from-[#0F766E]/10 via-background to-background border-border/50'}`}>
           {/* Ambient background light */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none overflow-hidden opacity-30">
             <div className={`absolute -top-24 left-1/4 w-96 h-96 rounded-full blur-3xl
-              ${isDark ? 'bg-[#4A5BCC]/10' : 'bg-[#2A3380]/20'}`} />
+              ${isDark ? 'bg-[#2DD4BF]/10' : 'bg-[#0F766E]/20'}`} />
             <div className={`absolute top-1/2 right-1/4 w-80 h-80 rounded-full blur-3xl
               ${isDark ? 'bg-blue-500/5' : 'bg-blue-500/10'}`} />
           </div>
@@ -334,7 +334,7 @@ function ServicesContent() {
             {/* Dynamic Breadcrumbs - With dark mode support */}
             <nav className={`flex items-center space-x-2 text-xs sm:text-sm mb-6 flex-wrap transition-colors duration-300
               ${isDark ? 'text-gray-400' : 'text-muted-foreground'}`}>
-              <Link href="/" className={`transition-colors ${isDark ? 'hover:text-[#4A5BCC]' : 'hover:text-[#2A3380]'}`}>
+              <Link href="/" className={`transition-colors ${isDark ? 'hover:text-[#2DD4BF]' : 'hover:text-[#0F766E]'}`}>
                 {t("nav.home")}
               </Link>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -347,8 +347,8 @@ function ServicesContent() {
             <div className="text-center max-w-3xl mx-auto">
               <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4 border transition-colors duration-300
                 ${isDark 
-                  ? 'bg-[#4A5BCC]/20 border-[#4A5BCC]/30 text-[#4A5BCC]' 
-                  : 'bg-[#2A3380]/10 border-[#2A3380]/20 text-[#2A3380]'}`}>
+                  ? 'bg-[#2DD4BF]/20 border-[#2DD4BF]/30 text-[#2DD4BF]' 
+                  : 'bg-[#0F766E]/10 border-[#0F766E]/20 text-[#0F766E]'}`}>
                 <Stethoscope className="w-4 h-4" />
                 <span>{t("services.hero.badge") || "Complete Medical Care"}</span>
               </div>
@@ -383,9 +383,9 @@ function ServicesContent() {
                     placeholder="Search services by name or description..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className={`w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380] focus:border-transparent text-sm transition-colors duration-300
+                    className={`w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent text-sm transition-colors duration-300
                       ${isDark 
-                        ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC]' 
+                        ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF]' 
                         : 'bg-white border-gray-300 text-gray-900'}`}
                   />
                 </div>
@@ -396,7 +396,7 @@ function ServicesContent() {
                   <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
-                    className={`pl-3 pr-8 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380] focus:border-transparent appearance-none text-sm transition-colors duration-300
+                    className={`pl-3 pr-8 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent appearance-none text-sm transition-colors duration-300
                       ${isDark 
                         ? 'bg-gray-700 border-gray-600 text-white' 
                         : 'bg-white border-gray-300 text-gray-900'}`}
@@ -447,7 +447,7 @@ function ServicesContent() {
                 {(searchTerm || selectedCategory) && (
                   <button
                     onClick={clearFilters}
-                    className={`mt-4 text-sm hover:underline ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`}
+                    className={`mt-4 text-sm hover:underline ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`}
                   >
                     Clear Filters
                   </button>
@@ -468,8 +468,8 @@ function ServicesContent() {
            ========================================================================== */}
         <section className={`border-t transition-colors duration-300 py-12 sm:py-16 px-4 sm:px-6 lg:px-8
           ${isDark 
-            ? 'bg-[#4A5BCC]/5 border-gray-700' 
-            : 'bg-[#2A3380]/5 border-border'}`}>
+            ? 'bg-[#2DD4BF]/5 border-gray-700' 
+            : 'bg-[#0F766E]/5 border-border'}`}>
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div className="max-w-xl">
               <h3 className={`text-2xl font-bold mb-2 transition-colors duration-300
@@ -486,8 +486,8 @@ function ServicesContent() {
                 href="/appointment"
                 className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all shadow-md hover:shadow-lg active:scale-95 text-white
                   ${isDark 
-                    ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                    : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+                    ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                    : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
               >
                 <Calendar className="w-4 h-4" />
                 <span>{t("cta.book_appointment") || "Book Appointment"}</span>
@@ -497,7 +497,7 @@ function ServicesContent() {
                 className={`inline-flex items-center gap-2 border px-6 py-3 rounded-full text-sm font-semibold transition-all shadow-sm active:scale-95
                   ${isDark 
                     ? 'border-gray-600 bg-gray-800 text-gray-300 hover:bg-gray-700' 
-                    : 'border-border bg-card text-foreground hover:bg-[#2A3380]/10'}`}
+                    : 'border-border bg-card text-foreground hover:bg-[#0F766E]/10'}`}
               >
                 <PhoneCall className="w-4 h-4 text-red-500 dark:text-red-400" />
                 <span>{t("cta.emergency_call") || "Emergency Call"}</span>
@@ -527,8 +527,8 @@ export default function ServicesPage() {
         ${isDark ? 'bg-gray-900' : 'bg-background'}`}>
         <div className={`w-8 h-8 border-4 border-t-transparent rounded-full animate-spin
           ${isDark 
-            ? 'border-[#4A5BCC]' 
-            : 'border-[#2A3380]'}`} />
+            ? 'border-[#2DD4BF]' 
+            : 'border-[#0F766E]'}`} />
       </div>
     }>
       <ServicesContent />

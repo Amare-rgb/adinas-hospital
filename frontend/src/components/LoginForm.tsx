@@ -9,6 +9,10 @@ import { useLanguage } from '@/contexts/LanguageProvider';
 import { api } from '@/lib/api';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent } from '@/components/ui/card';
 
 export function LoginForm() {
   const router = useRouter();
@@ -17,7 +21,6 @@ export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [focusedField, setFocusedField] = useState<string | null>(null);
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -141,122 +144,110 @@ export function LoginForm() {
     if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
   };
 
-  const inputClass = (field: string) => {
-    const base = "w-full pl-8 pr-3 py-1.5 rounded-lg border-2 transition-all outline-none bg-background text-foreground text-sm";
-    const err = errors[field] ? 'border-destructive bg-destructive/10' : '';
-    const focus = focusedField === field ? 'border-[#2A3380] shadow-sm shadow-[#2A3380]/20' : 'border-border hover:border-[#2A3380]/50';
-    return `${base} ${err || focus}`;
-  };
-
   return (
     <div className="w-full max-w-sm">
-      <div className="bg-card rounded-2xl shadow-lg p-4 border border-border">
-        <Link href="/" className="inline-flex items-center gap-1 text-muted-foreground hover:text-[#2A3380] text-xs font-medium mb-2 transition-colors">
-          <ArrowLeft className="w-3 h-3" />{t('backHome')}
-        </Link>
+      <Card className="p-4">
+        <CardContent className="p-0 space-y-2">
+          <Link href="/" className="inline-flex items-center gap-1 text-muted-foreground hover:text-[#0F766E] text-xs font-medium transition-colors">
+            <ArrowLeft className="w-3 h-3" />{t('backHome')}
+          </Link>
 
-        <div className="text-center mb-3">
-          {/* Logo - Full display without cropping */}
-          <div className="flex justify-center mb-2">
-            <div className="relative w-20 h-20">
-              <Image 
-                src="/llogo.jpg" 
-                alt="Adinas General Hospital" 
-                fill
-                className="object-contain"
-                priority 
+          <div className="text-center mb-3">
+            <div className="flex justify-center mb-2">
+              <Image
+                src="/llogo.jpg"
+                alt="Adinas General Hospital"
+                width={170}
+                height={115}
+                className="h-16 w-auto object-contain"
+                priority
               />
             </div>
+            <h2 className={`text-base font-bold text-[#0F766E] ${isAm ? 'font-medium' : ''}`}>{t('title')}</h2>
+            <p className={`text-[10px] text-muted-foreground ${isAm ? 'font-medium' : ''}`}>{t('subtitle')}</p>
           </div>
-          <h2 className={`text-base font-bold text-[#2A3380] ${isAm ? 'font-medium' : ''}`}>{t('title')}</h2>
-          <p className={`text-[10px] text-muted-foreground ${isAm ? 'font-medium' : ''}`}>{t('subtitle')}</p>
-        </div>
 
-        <form onSubmit={handleSubmit} className="space-y-2">
-          <div>
-            <label className={`block text-[10px] font-semibold text-foreground/80 mb-0.5 ${isAm ? 'font-medium' : ''}`}>{t('email')}</label>
-            <div className="relative">
-              <Mail className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-muted-foreground" />
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                onFocus={() => setFocusedField('email')}
-                onBlur={() => setFocusedField(null)}
-                className={inputClass('email')}
-                placeholder={t('emailPlaceholder')}
-                dir="ltr"
-              />
+          <form onSubmit={handleSubmit} className="space-y-2">
+            <div className="space-y-1">
+              <Label htmlFor="email" className={`text-[10px] font-semibold ${isAm ? 'font-medium' : ''}`}>{t('email')}</Label>
+              <div className="relative">
+                <Mail className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                <Input
+                  id="email"
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  className={`pl-8 ${errors.email ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+                  placeholder={t('emailPlaceholder')}
+                  dir="ltr"
+                />
+              </div>
+              {errors.email && <p className={`text-[9px] text-destructive ${isAm ? 'font-medium' : ''}`}>{errors.email}</p>}
             </div>
-            {errors.email && <p className={`mt-0.5 text-[9px] text-destructive ${isAm ? 'font-medium' : ''}`}>{errors.email}</p>}
-          </div>
 
-          <div>
-            <label className={`block text-[10px] font-semibold text-foreground/80 mb-0.5 ${isAm ? 'font-medium' : ''}`}>{t('password')}</label>
-            <div className="relative">
-              <Lock className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-muted-foreground" />
-              <input
-                type={showPassword ? 'text' : 'password'}
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                onFocus={() => setFocusedField('password')}
-                onBlur={() => setFocusedField(null)}
-                className={`${inputClass('password')} pr-7`}
-                placeholder={t('passwordPlaceholder')}
-                dir="ltr"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-2 top-1/2 -translate-y-1/2"
-              >
-                {showPassword ? (
-                  <EyeOff className="w-3 h-3 text-muted-foreground hover:text-foreground" />
-                ) : (
-                  <Eye className="w-3 h-3 text-muted-foreground hover:text-foreground" />
-                )}
-              </button>
+            <div className="space-y-1">
+              <Label htmlFor="password" className={`text-[10px] font-semibold ${isAm ? 'font-medium' : ''}`}>{t('password')}</Label>
+              <div className="relative">
+                <Lock className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                <Input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  className={`pl-8 pr-8 ${errors.password ? 'border-destructive focus-visible:ring-destructive' : ''}`}
+                  placeholder={t('passwordPlaceholder')}
+                  dir="ltr"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                </button>
+              </div>
+              {errors.password && <p className={`text-[9px] text-destructive ${isAm ? 'font-medium' : ''}`}>{errors.password}</p>}
             </div>
-            {errors.password && <p className={`mt-0.5 text-[9px] text-destructive ${isAm ? 'font-medium' : ''}`}>{errors.password}</p>}
-          </div>
 
-          <div className="text-right">
-            <Link href="/forgot-password" className={`text-[10px] text-[#2A3380] hover:text-[#1E3A8A] hover:underline ${isAm ? 'font-medium' : ''}`}>
-              {t('forgotPassword')}
-            </Link>
-          </div>
+            <div className="text-right">
+              <Link href="/forgot-password" className={`text-[10px] text-[#0F766E] hover:text-[#115E59] hover:underline ${isAm ? 'font-medium' : ''}`}>
+                {t('forgotPassword')}
+              </Link>
+            </div>
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className={`w-full py-1.5 rounded-lg bg-[#2A3380] text-white font-semibold text-sm transition-all ${isLoading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-[#1E3A8A] hover:shadow-md hover:scale-[1.01]'} ${isAm ? 'font-medium' : ''}`}
-          >
-            {isLoading ? (
-              <>
-                <svg className="animate-spin h-3.5 w-3.5 text-white inline mr-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                {t('loggingIn')}
-              </>
-            ) : (
-              <>
-                {t('login')}
-                <ArrowRight className="w-3.5 h-3.5 inline" />
-              </>
-            )}
-          </button>
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className={`w-full ${isAm ? 'font-medium' : ''}`}
+            >
+              {isLoading ? (
+                <>
+                  <svg className="animate-spin h-3.5 w-3.5 text-white inline mr-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  {t('loggingIn')}
+                </>
+              ) : (
+                <>
+                  {t('login')}
+                  <ArrowRight className="w-3.5 h-3.5 inline" />
+                </>
+              )}
+            </Button>
 
-          <p className={`text-center text-[10px] text-muted-foreground ${isAm ? 'font-medium' : ''}`}>
-            {t('noAccount')}{' '}
-            <Link href="/register" className="text-[#2A3380] hover:text-[#1E3A8A] font-semibold hover:underline transition-colors">
-              {t('register')}
-            </Link>
-          </p>
-        </form>
-      </div>
+            <p className={`text-center text-[10px] text-muted-foreground ${isAm ? 'font-medium' : ''}`}>
+              {t('noAccount')}{' '}
+              <Link href="/register" className="text-[#0F766E] hover:text-[#115E59] font-semibold hover:underline transition-colors">
+                {t('register')}
+              </Link>
+            </p>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   );
 }

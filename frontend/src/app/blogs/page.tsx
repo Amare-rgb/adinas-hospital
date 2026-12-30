@@ -40,7 +40,7 @@ function BlogsLoadingFallback() {
     <div className={`min-h-screen ${isDark ? 'bg-gray-900' : 'bg-gray-50'} flex flex-col`}>
       <Header />
       <main className="flex-grow flex items-center justify-center py-20">
-        <Loader2 className={`w-8 h-8 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} animate-spin`} />
+        <Loader2 className={`w-8 h-8 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} animate-spin`} />
       </main>
     </div>
   );
@@ -172,8 +172,8 @@ function BlogsContent() {
               onClick={() => loadBlogs()}
               className={`px-6 py-3 rounded-xl text-white font-semibold transition-colors
                 ${isDark 
-                  ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                  : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+                  ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                  : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
             >
               Try Again
             </button>
@@ -196,8 +196,8 @@ function BlogsContent() {
             <div className="text-center">
               <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider border mb-3
                 ${isDark 
-                  ? 'bg-[#4A5BCC]/20 text-[#4A5BCC] border-[#4A5BCC]/30' 
-                  : 'bg-[#2A3380]/10 text-[#2A3380] border-[#2A3380]/20'}`}>
+                  ? 'bg-[#2DD4BF]/20 text-[#2DD4BF] border-[#2DD4BF]/30' 
+                  : 'bg-[#0F766E]/10 text-[#0F766E] border-[#0F766E]/20'}`}>
                 <Sparkles className="w-3 h-3" />
                 <span>Adinas Group Newsroom</span>
               </div>
@@ -220,8 +220,8 @@ function BlogsContent() {
                     placeholder="Search articles..."
                     className={`w-full pl-9 pr-8 py-2.5 rounded-xl border transition-all text-sm
                       ${isDark 
-                        ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-[#4A5BCC] focus:border-transparent' 
-                        : 'bg-gray-50 border-gray-200 text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#2A3380] focus:border-transparent'}`}
+                        ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-[#2DD4BF] focus:border-transparent' 
+                        : 'bg-gray-50 border-gray-200 text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#0F766E] focus:border-transparent'}`}
                   />
                   {searchQuery && (
                     <button 
@@ -248,7 +248,7 @@ function BlogsContent() {
               onClick={() => { setSelectedCategory("All"); setSelectedTag(null); }}
               className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
                 selectedCategory === "All"
-                  ? isDark ? "bg-[#4A5BCC] text-white" : "bg-[#2A3380] text-white"
+                  ? isDark ? "bg-[#2DD4BF] text-white" : "bg-[#0F766E] text-white"
                   : isDark 
                     ? "bg-gray-800 border border-gray-700 text-gray-400 hover:text-white hover:bg-gray-700"
                     : "bg-white border border-gray-200 text-gray-600 hover:text-gray-800 hover:bg-gray-50"
@@ -262,7 +262,7 @@ function BlogsContent() {
                 onClick={() => { setSelectedCategory(cat); setSelectedTag(null); }}
                 className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
                   selectedCategory === cat
-                    ? isDark ? "bg-[#4A5BCC] text-white" : "bg-[#2A3380] text-white"
+                    ? isDark ? "bg-[#2DD4BF] text-white" : "bg-[#0F766E] text-white"
                     : isDark 
                       ? "bg-gray-800 border border-gray-700 text-gray-400 hover:text-white hover:bg-gray-700"
                       : "bg-white border border-gray-200 text-gray-600 hover:text-gray-800 hover:bg-gray-50"
@@ -279,7 +279,7 @@ function BlogsContent() {
               onClick={() => setSelectedLocation("All")}
               className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
                 selectedLocation === "All"
-                  ? isDark ? "bg-[#4A5BCC] text-white" : "bg-[#2A3380] text-white"
+                  ? isDark ? "bg-[#2DD4BF] text-white" : "bg-[#0F766E] text-white"
                   : isDark 
                     ? "bg-gray-800 border border-gray-700 text-gray-400 hover:text-white hover:bg-gray-700"
                     : "bg-white border border-gray-200 text-gray-600 hover:text-gray-800 hover:bg-gray-50"
@@ -293,7 +293,7 @@ function BlogsContent() {
                 onClick={() => setSelectedLocation(loc)}
                 className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
                   selectedLocation === loc
-                    ? isDark ? "bg-[#4A5BCC] text-white" : "bg-[#2A3380] text-white"
+                    ? isDark ? "bg-[#2DD4BF] text-white" : "bg-[#0F766E] text-white"
                     : isDark 
                       ? "bg-gray-800 border border-gray-700 text-gray-400 hover:text-white hover:bg-gray-700"
                       : "bg-white border border-gray-200 text-gray-600 hover:text-gray-800 hover:bg-gray-50"
@@ -310,8 +310,8 @@ function BlogsContent() {
               </span>
               <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold
                 ${isDark 
-                  ? 'bg-[#4A5BCC]/20 text-[#4A5BCC]' 
-                  : 'bg-[#2A3380]/10 text-[#2A3380]'}`}>
+                  ? 'bg-[#2DD4BF]/20 text-[#2DD4BF]' 
+                  : 'bg-[#0F766E]/10 text-[#0F766E]'}`}>
                 #{selectedTag}
                 <button 
                   onClick={() => setSelectedTag(null)} 
@@ -334,8 +334,8 @@ function BlogsContent() {
                 {featuredBlog.image ? (
                   <img src={featuredBlog.image} alt={featuredBlog.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-[#2A3380] via-gray-900 to-gray-950 flex flex-col items-center justify-center p-6 text-center">
-                    <Sparkles className="w-12 h-12 text-[#2A3380]/40 mb-3" />
+                  <div className="w-full h-full bg-gradient-to-br from-[#0F766E] via-gray-900 to-gray-950 flex flex-col items-center justify-center p-6 text-center">
+                    <Sparkles className="w-12 h-12 text-[#0F766E]/40 mb-3" />
                     <span className="text-gray-400 text-xs font-medium">Adinas Group Highlight</span>
                   </div>
                 )}
@@ -344,13 +344,13 @@ function BlogsContent() {
                     <button 
                       onClick={() => handleOpenBlog(featuredBlog)} 
                       className={`w-14 h-14 rounded-full text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300
-                        ${isDark ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}>
+                        ${isDark ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' : 'bg-[#0F766E] hover:bg-[#115E59]'}`}>
                       <Play className="w-6 h-6 ml-1 fill-current" />
                     </button>
                   </div>
                 )}
                 <div className="absolute top-3 left-3 flex gap-1.5">
-                  <span className="px-2 py-0.5 rounded-full bg-[#2A3380] text-white text-[9px] font-bold shadow-md">Featured</span>
+                  <span className="px-2 py-0.5 rounded-full bg-[#0F766E] text-white text-[9px] font-bold shadow-md">Featured</span>
                   {featuredBlog.videoUrl && (
                     <span className="px-2 py-0.5 rounded-full bg-red-600 text-white text-[9px] font-bold shadow-md flex items-center gap-1">
                       <Play className="w-2 h-2 fill-current" /> Video
@@ -361,7 +361,7 @@ function BlogsContent() {
               <div className="md:col-span-7 p-5 flex flex-col justify-between">
                 <div className="space-y-2">
                   <div className={`flex items-center gap-2 text-[10px] ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-                    <span className={`font-semibold ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`}>
+                    <span className={`font-semibold ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`}>
                       {featuredBlog.category}
                     </span>
                     <span>•</span>
@@ -374,8 +374,8 @@ function BlogsContent() {
                     onClick={() => handleOpenBlog(featuredBlog)} 
                     className={`text-lg sm:text-xl font-bold tracking-tight cursor-pointer transition-colors line-clamp-2
                       ${isDark 
-                        ? 'text-white hover:text-[#4A5BCC]' 
-                        : 'text-gray-900 hover:text-[#2A3380]'}`}>
+                        ? 'text-white hover:text-[#2DD4BF]' 
+                        : 'text-gray-900 hover:text-[#0F766E]'}`}>
                     {featuredBlog.title}
                   </h2>
                   <p className={`text-xs leading-relaxed line-clamp-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
@@ -387,8 +387,8 @@ function BlogsContent() {
                   <div className="flex items-center gap-2">
                     <div className={`w-7 h-7 rounded-full font-bold flex items-center justify-center text-[10px]
                       ${isDark 
-                        ? 'bg-[#4A5BCC]/30 text-[#4A5BCC]' 
-                        : 'bg-[#2A3380]/20 text-[#2A3380]'}`}>
+                        ? 'bg-[#2DD4BF]/30 text-[#2DD4BF]' 
+                        : 'bg-[#0F766E]/20 text-[#0F766E]'}`}>
                       {featuredBlog.author?.charAt(0) || "A"}
                     </div>
                     <div>
@@ -404,8 +404,8 @@ function BlogsContent() {
                     onClick={() => handleOpenBlog(featuredBlog)} 
                     className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-white text-[10px] font-semibold transition-all shadow-sm
                       ${isDark 
-                        ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                        : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}>
+                        ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                        : 'bg-[#0F766E] hover:bg-[#115E59]'}`}>
                     {featuredBlog.videoUrl ? "Watch" : "Read More"}
                     <ArrowRight className="w-3 h-3" />
                   </button>
@@ -425,7 +425,7 @@ function BlogsContent() {
               <button 
                 onClick={() => { setSearchQuery(""); setSelectedCategory("All"); setSelectedLocation("All"); setSelectedTag(null); }} 
                 className={`text-[10px] font-semibold hover:underline
-                  ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`}>
+                  ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`}>
                 Clear Filters
               </button>
             )}
@@ -433,7 +433,7 @@ function BlogsContent() {
 
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className={`w-8 h-8 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} animate-spin`} />
+              <Loader2 className={`w-8 h-8 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} animate-spin`} />
             </div>
           ) : filteredBlogs.length === 0 ? (
             <div className={`text-center py-12 rounded-xl border p-6 transition-colors duration-300
@@ -447,8 +447,8 @@ function BlogsContent() {
                 onClick={() => { setSearchQuery(""); setSelectedCategory("All"); setSelectedLocation("All"); setSelectedTag(null); }} 
                 className={`px-4 py-2 rounded-lg text-white text-xs font-semibold transition-colors
                   ${isDark 
-                    ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                    : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}>
+                    ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                    : 'bg-[#0F766E] hover:bg-[#115E59]'}`}>
                 Clear Filters
               </button>
             </div>
@@ -459,27 +459,27 @@ function BlogsContent() {
                 return (
                   <article key={blog.id} className={`border rounded-xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group
                     ${isDark 
-                      ? 'bg-gray-800 border-gray-700 hover:shadow-[#4A5BCC]/20' 
+                      ? 'bg-gray-800 border-gray-700 hover:shadow-[#2DD4BF]/20' 
                       : 'bg-white border-gray-200 hover:shadow-lg'}`}>
                     <div>
                       <div onClick={() => handleOpenBlog(blog)} className="relative h-40 w-full bg-gray-900 overflow-hidden cursor-pointer">
                         {blog.image ? (
                           <img src={blog.image} alt={blog.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         ) : (
-                          <div className="w-full h-full bg-gradient-to-br from-[#2A3380]/60 to-gray-900 flex items-center justify-center p-4 text-center">
+                          <div className="w-full h-full bg-gradient-to-br from-[#0F766E]/60 to-gray-900 flex items-center justify-center p-4 text-center">
                             <span className="text-gray-400 text-[10px] font-semibold tracking-wider uppercase">{blog.category}</span>
                           </div>
                         )}
                         {blog.videoUrl && (
                           <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/30 transition-colors">
                             <div className={`w-10 h-10 rounded-full text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform
-                              ${isDark ? 'bg-[#4A5BCC]' : 'bg-[#2A3380]'}`}>
+                              ${isDark ? 'bg-[#2DD4BF]' : 'bg-[#0F766E]'}`}>
                               <Play className="w-4 h-4 ml-0.5 fill-current" />
                             </div>
                           </div>
                         )}
                         <div className="absolute top-2 left-2 flex flex-wrap gap-1">
-                          <span className="px-2 py-0.5 rounded-md bg-[#2A3380]/90 backdrop-blur-md text-white text-[8px] font-bold tracking-wide">
+                          <span className="px-2 py-0.5 rounded-md bg-[#0F766E]/90 backdrop-blur-md text-white text-[8px] font-bold tracking-wide">
                             {blog.category}
                           </span>
                           {blog.videoUrl && (
@@ -491,13 +491,13 @@ function BlogsContent() {
                       </div>
                       <div className="p-4 space-y-2">
                         <div className={`flex items-center gap-1.5 text-[9px] ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-                          <MapPin className={`w-3 h-3 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} shrink-0`} />
+                          <MapPin className={`w-3 h-3 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} shrink-0`} />
                           <span className="truncate">{blog.location}</span>
                         </div>
                         <h3 onClick={() => handleOpenBlog(blog)} className={`text-sm font-bold line-clamp-2 cursor-pointer transition-colors
                           ${isDark 
-                            ? 'text-white hover:text-[#4A5BCC]' 
-                            : 'text-gray-900 hover:text-[#2A3380]'}`}>
+                            ? 'text-white hover:text-[#2DD4BF]' 
+                            : 'text-gray-900 hover:text-[#0F766E]'}`}>
                           {blog.title}
                         </h3>
                         <p className={`text-[10px] leading-relaxed line-clamp-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
@@ -511,8 +511,8 @@ function BlogsContent() {
                                 onClick={(e) => { e.stopPropagation(); setSelectedTag(tag); }} 
                                 className={`px-1.5 py-0.5 rounded-md text-[8px] font-medium transition-colors
                                   ${isDark 
-                                    ? 'bg-gray-700 text-gray-400 hover:text-[#4A5BCC]' 
-                                    : 'bg-gray-100 text-gray-600 hover:text-[#2A3380]'}`}>
+                                    ? 'bg-gray-700 text-gray-400 hover:text-[#2DD4BF]' 
+                                    : 'bg-gray-100 text-gray-600 hover:text-[#0F766E]'}`}>
                                 #{tag}
                               </button>
                             ))}
@@ -533,7 +533,7 @@ function BlogsContent() {
                       <button 
                         onClick={() => handleOpenBlog(blog)} 
                         className={`font-semibold hover:underline flex items-center gap-0.5 text-[10px]
-                          ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`}>
+                          ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`}>
                         Read <ArrowRight className="w-3 h-3" />
                       </button>
                     </div>
@@ -559,8 +559,8 @@ function BlogsContent() {
               <div className="flex items-center gap-2">
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold
                   ${isDark 
-                    ? 'bg-[#4A5BCC]/20 text-[#4A5BCC]' 
-                    : 'bg-[#2A3380]/10 text-[#2A3380]'}`}>
+                    ? 'bg-[#2DD4BF]/20 text-[#2DD4BF]' 
+                    : 'bg-[#0F766E]/10 text-[#0F766E]'}`}>
                   {activeModalBlog.category}
                 </span>
                 <span className={`text-[10px] hidden sm:inline ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
@@ -603,7 +603,7 @@ function BlogsContent() {
                     : 'text-gray-500 border-gray-200'}`}>
                   <div className="flex items-center gap-3">
                     <span className={`flex items-center gap-1 font-medium ${isDark ? 'text-gray-300' : 'text-gray-800'}`}>
-                      <User className={`w-3 h-3 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                      <User className={`w-3 h-3 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                       {activeModalBlog.author || "Admin"}
                     </span>
                     <span className="flex items-center gap-1">
@@ -628,7 +628,7 @@ function BlogsContent() {
                       />
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center text-white">
-                        <Play className="w-10 h-10 text-[#2A3380] mb-2" />
+                        <Play className="w-10 h-10 text-[#0F766E] mb-2" />
                         <p className="text-xs">Video URL: {activeModalBlog.videoUrl}</p>
                       </div>
                     )}
@@ -643,8 +643,8 @@ function BlogsContent() {
               )}
               <div className={`p-3 rounded-lg border text-xs sm:text-sm font-medium italic
                 ${isDark 
-                  ? 'bg-[#4A5BCC]/20 border-[#4A5BCC]/30 text-[#4A5BCC]' 
-                  : 'bg-[#2A3380]/10 border-[#2A3380]/20 text-[#2A3380]'}`}>
+                  ? 'bg-[#2DD4BF]/20 border-[#2DD4BF]/30 text-[#2DD4BF]' 
+                  : 'bg-[#0F766E]/10 border-[#0F766E]/20 text-[#0F766E]'}`}>
                 "{activeModalBlog.excerpt}"
               </div>
               <div className={`prose max-w-none space-y-3 text-xs sm:text-sm leading-relaxed whitespace-pre-line
@@ -673,7 +673,7 @@ function BlogsContent() {
               <div className={`pt-4 border-t space-y-4 transition-colors duration-300
                 ${isDark ? 'border-gray-700' : 'border-gray-200'}`}>
                 <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                  <MessageSquare className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                  <MessageSquare className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                   Comments ({activeModalBlog.comments})
                 </h3>
                 <form onSubmit={(e) => handleAddComment(e, activeModalBlog.id)} className="space-y-2">
@@ -684,16 +684,16 @@ function BlogsContent() {
                     placeholder="Share your thoughts..." 
                     className={`w-full p-3 rounded-lg border transition-colors text-xs
                       ${isDark 
-                        ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-[#4A5BCC] focus:border-transparent' 
-                        : 'bg-gray-50 border-gray-200 text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#2A3380] focus:border-transparent'}`}
+                        ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-[#2DD4BF] focus:border-transparent' 
+                        : 'bg-gray-50 border-gray-200 text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-[#0F766E] focus:border-transparent'}`}
                   />
                   <div className="flex justify-end">
                     <button 
                       type="submit" 
                       className={`px-4 py-1.5 rounded-lg text-white text-[10px] font-semibold transition-all shadow-sm
                         ${isDark 
-                          ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                          : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}>
+                          ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                          : 'bg-[#0F766E] hover:bg-[#115E59]'}`}>
                       Submit Comment
                     </button>
                   </div>
@@ -706,7 +706,7 @@ function BlogsContent() {
                           ? 'bg-gray-700 border-gray-600' 
                           : 'bg-gray-50 border-gray-200'}`}>
                         <div className="flex items-center justify-between text-[10px]">
-                          <span className={`font-bold ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`}>
+                          <span className={`font-bold ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`}>
                             {c.author}
                           </span>
                           <span className={isDark ? 'text-gray-500' : 'text-gray-500'}>

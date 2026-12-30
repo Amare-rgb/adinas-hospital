@@ -76,15 +76,15 @@ const getServiceIcon = (category: string | null, name: string) => {
 
 const getServiceColor = (category: string | null, name: string) => {
   const lower = (category || name).toLowerCase();
-  if (lower.includes('cardio') || lower.includes('heart')) return '#2A3380';
-  if (lower.includes('brain') || lower.includes('neuro')) return '#0EA5E9';
+  if (lower.includes('cardio') || lower.includes('heart')) return '#0F766E';
+  if (lower.includes('brain') || lower.includes('neuro')) return '#0369A1';
   if (lower.includes('bone') || lower.includes('ortho')) return '#10B981';
   if (lower.includes('pediatric') || lower.includes('baby') || lower.includes('child')) return '#F59E0B';
   if (lower.includes('eye') || lower.includes('ophthalm')) return '#8B5CF6';
   if (lower.includes('dental') || lower.includes('dent')) return '#EC4899';
   if (lower.includes('lab') || lower.includes('diagnostic')) return '#3B82F6';
   if (lower.includes('pharmacy') || lower.includes('pill') || lower.includes('drug')) return '#14B8A6';
-  return '#2A3380';
+  return '#0F766E';
 };
 
 const formatCurrency = (amount: number | null) => {
@@ -193,7 +193,7 @@ export default function ServiceDetailPage() {
         <Header />
         <div className={`min-h-[80vh] flex flex-col items-center justify-center transition-colors duration-300
           ${isDark ? 'bg-gray-900' : 'bg-white'}`}>
-          <Loader2 className={`w-12 h-12 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} animate-spin`} />
+          <Loader2 className={`w-12 h-12 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} animate-spin`} />
           <p className={`text-sm mt-4 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
             Loading service details...
           </p>
@@ -211,7 +211,7 @@ export default function ServiceDetailPage() {
           ${isDark ? 'bg-gray-900' : 'bg-white'}`}>
           <div className={`rounded-xl shadow-lg p-8 max-w-md w-full text-center border transition-colors duration-300
             ${isDark 
-              ? 'bg-gray-800 border-gray-700 shadow-[#4A5BCC]/10' 
+              ? 'bg-gray-800 border-gray-700 shadow-[#2DD4BF]/10' 
               : 'bg-white border-gray-200 shadow-lg'}`}>
             <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4
               ${isDark ? 'bg-gray-700' : 'bg-gray-100'}`}>
@@ -227,8 +227,8 @@ export default function ServiceDetailPage() {
               href="/services"
               className={`inline-flex items-center gap-2 px-6 py-2.5 text-white rounded-lg transition-colors text-sm font-medium
                 ${isDark 
-                  ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                  : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+                  ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                  : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Services
@@ -259,8 +259,8 @@ export default function ServiceDetailPage() {
               href="/services"
               className={`inline-flex items-center gap-2 transition-colors text-sm font-medium mb-3
                 ${isDark 
-                  ? 'text-[#4A5BCC] hover:text-[#5B6BD8]' 
-                  : 'text-[#2A3380] hover:text-[#1E3A8A]'}`}
+                  ? 'text-[#2DD4BF] hover:text-[#5EEAD4]' 
+                  : 'text-[#0F766E] hover:text-[#115E59]'}`}
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Services
@@ -268,7 +268,7 @@ export default function ServiceDetailPage() {
             
             <div className="flex items-start gap-4 mt-2">
               <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0
-                ${isDark ? 'bg-[#4A5BCC]/20 text-[#4A5BCC]' : 'bg-[#2A3380]/10 text-[#2A3380]'}`}>
+                ${isDark ? 'bg-[#2DD4BF]/20 text-[#2DD4BF]' : 'bg-[#0F766E]/10 text-[#0F766E]'}`}>
                 {icon}
               </div>
               <div>
@@ -428,7 +428,7 @@ export default function ServiceDetailPage() {
                   )}
                   <div className={`flex justify-between text-sm ${isDark ? 'text-gray-300' : ''}`}>
                     <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>Price</span>
-                    <span className={`font-bold ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`}>
+                    <span className={`font-bold ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`}>
                       {formatCurrency(service.price)}
                     </span>
                   </div>
@@ -444,8 +444,8 @@ export default function ServiceDetailPage() {
                   href={`/appointment?service=${service.id}`}
                   className={`w-full flex items-center justify-center gap-2 px-6 py-3 text-white rounded-lg transition-colors font-medium text-sm
                     ${isDark 
-                      ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                      : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+                      ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                      : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
                 >
                   <Calendar className="w-4 h-4" />
                   Book Appointment
@@ -475,8 +475,8 @@ export default function ServiceDetailPage() {
                           href={`/services/${related.id}`}
                           className={`flex items-center gap-3 p-3 rounded-lg transition-colors border
                             ${isDark 
-                              ? 'border-gray-700 hover:bg-gray-700 hover:border-[#4A5BCC]/30' 
-                              : 'border-gray-100 hover:bg-gray-50 hover:border-[#2A3380]/30'}`}
+                              ? 'border-gray-700 hover:bg-gray-700 hover:border-[#2DD4BF]/30' 
+                              : 'border-gray-100 hover:bg-gray-50 hover:border-[#0F766E]/30'}`}
                         >
                           <div className={`w-10 h-10 rounded-lg flex items-center justify-center
                             ${isDark ? 'bg-gray-700 text-gray-400' : 'bg-gray-100 text-gray-600'}`}>
@@ -491,7 +491,7 @@ export default function ServiceDetailPage() {
                             </p>
                           </div>
                           <ArrowRight className={`w-4 h-4 transition-colors
-                            ${isDark ? 'text-gray-500 group-hover:text-[#4A5BCC]' : 'text-gray-400 group-hover:text-[#2A3380]'}`} />
+                            ${isDark ? 'text-gray-500 group-hover:text-[#2DD4BF]' : 'text-gray-400 group-hover:text-[#0F766E]'}`} />
                         </Link>
                       );
                     })}

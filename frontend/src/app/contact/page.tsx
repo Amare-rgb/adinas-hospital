@@ -95,7 +95,7 @@ export default function ContactPage() {
           <div className="text-center mb-8">
             <h1 className={`text-3xl md:text-4xl font-bold mb-3 transition-colors duration-300
               ${isDark ? 'text-white' : 'text-gray-900'}`}>
-              <MapPin className={`inline-block w-7 h-7 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} mr-2`} />
+              <MapPin className={`inline-block w-7 h-7 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} mr-2`} />
               Contact & Location
             </h1>
             <p className={`text-sm transition-colors duration-300 max-w-2xl mx-auto
@@ -115,7 +115,7 @@ export default function ContactPage() {
                 <div className="mb-4">
                   <h2 className={`text-lg font-bold flex items-center gap-2 transition-colors duration-300
                     ${isDark ? 'text-white' : 'text-gray-800'}`}>
-                    <Send className={`w-5 h-5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                    <Send className={`w-5 h-5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                     Send us a message
                   </h2>
                   <p className={`text-xs mt-0.5 transition-colors duration-300
@@ -128,7 +128,7 @@ export default function ContactPage() {
                   <div>
                     <label htmlFor="fullName" className={`block text-xs font-semibold mb-1 transition-colors duration-300
                       ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                      <User className={`inline-block w-3.5 h-3.5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} mr-1.5`} />
+                      <User className={`inline-block w-3.5 h-3.5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} mr-1.5`} />
                       Full Name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -139,7 +139,7 @@ export default function ContactPage() {
                       onChange={handleChange}
                       placeholder="e.g. Abebe Kebede"
                       required
-                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2A3380] dark:focus:ring-[#4A5BCC] focus:border-transparent transition-all text-sm
+                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F766E] dark:focus:ring-[#2DD4BF] focus:border-transparent transition-all text-sm
                         ${isDark 
                           ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 hover:bg-gray-600' 
                           : 'bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400 hover:bg-white'}`}
@@ -149,7 +149,7 @@ export default function ContactPage() {
                   <div>
                     <label htmlFor="email" className={`block text-xs font-semibold mb-1 transition-colors duration-300
                       ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                      <Mail className={`inline-block w-3.5 h-3.5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} mr-1.5`} />
+                      <Mail className={`inline-block w-3.5 h-3.5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} mr-1.5`} />
                       Email <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -160,7 +160,7 @@ export default function ContactPage() {
                       onChange={handleChange}
                       placeholder="you@example.com"
                       required
-                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2A3380] dark:focus:ring-[#4A5BCC] focus:border-transparent transition-all text-sm
+                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F766E] dark:focus:ring-[#2DD4BF] focus:border-transparent transition-all text-sm
                         ${isDark 
                           ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 hover:bg-gray-600' 
                           : 'bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400 hover:bg-white'}`}
@@ -170,7 +170,7 @@ export default function ContactPage() {
                   <div>
                     <label htmlFor="phone" className={`block text-xs font-semibold mb-1 transition-colors duration-300
                       ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                      <Phone className={`inline-block w-3.5 h-3.5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} mr-1.5`} />
+                      <Phone className={`inline-block w-3.5 h-3.5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} mr-1.5`} />
                       Phone Number
                     </label>
                     <input
@@ -180,7 +180,7 @@ export default function ContactPage() {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+251 9XX XXX XXX"
-                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2A3380] dark:focus:ring-[#4A5BCC] focus:border-transparent transition-all text-sm
+                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F766E] dark:focus:ring-[#2DD4BF] focus:border-transparent transition-all text-sm
                         ${isDark 
                           ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 hover:bg-gray-600' 
                           : 'bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400 hover:bg-white'}`}
@@ -190,7 +190,7 @@ export default function ContactPage() {
                   <div>
                     <label htmlFor="subject" className={`block text-xs font-semibold mb-1 transition-colors duration-300
                       ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                      <Tag className={`inline-block w-3.5 h-3.5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} mr-1.5`} />
+                      <Tag className={`inline-block w-3.5 h-3.5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} mr-1.5`} />
                       Subject <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -201,7 +201,7 @@ export default function ContactPage() {
                       onChange={handleChange}
                       placeholder="Brief subject"
                       required
-                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2A3380] dark:focus:ring-[#4A5BCC] focus:border-transparent transition-all text-sm
+                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F766E] dark:focus:ring-[#2DD4BF] focus:border-transparent transition-all text-sm
                         ${isDark 
                           ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 hover:bg-gray-600' 
                           : 'bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400 hover:bg-white'}`}
@@ -211,7 +211,7 @@ export default function ContactPage() {
                   <div>
                     <label htmlFor="message" className={`block text-xs font-semibold mb-1 transition-colors duration-300
                       ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                      <MessageSquare className={`inline-block w-3.5 h-3.5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} mr-1.5`} />
+                      <MessageSquare className={`inline-block w-3.5 h-3.5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} mr-1.5`} />
                       Message <span className="text-red-500">*</span>
                     </label>
                     <textarea
@@ -222,7 +222,7 @@ export default function ContactPage() {
                       rows={3}
                       placeholder="Describe your inquiry..."
                       required
-                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2A3380] dark:focus:ring-[#4A5BCC] focus:border-transparent transition-all resize-y text-sm
+                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F766E] dark:focus:ring-[#2DD4BF] focus:border-transparent transition-all resize-y text-sm
                         ${isDark 
                           ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 hover:bg-gray-600' 
                           : 'bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400 hover:bg-white'}`}
@@ -251,11 +251,11 @@ export default function ContactPage() {
                     className={`w-full py-2.5 px-6 rounded-lg font-semibold text-white transition-all flex items-center justify-center gap-2 text-sm
                       ${isSubmitting
                         ? isDark 
-                          ? 'bg-[#4A5BCC]/60 cursor-not-allowed' 
-                          : 'bg-[#2A3380]/60 cursor-not-allowed'
+                          ? 'bg-[#2DD4BF]/60 cursor-not-allowed' 
+                          : 'bg-[#0F766E]/60 cursor-not-allowed'
                         : isDark
-                          ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8] hover:shadow-md transform hover:scale-[1.01] active:scale-[0.98]'
-                          : 'bg-[#2A3380] hover:bg-[#1E3A8A] hover:shadow-md transform hover:scale-[1.01] active:scale-[0.98]'
+                          ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4] hover:shadow-md transform hover:scale-[1.01] active:scale-[0.98]'
+                          : 'bg-[#0F766E] hover:bg-[#115E59] hover:shadow-md transform hover:scale-[1.01] active:scale-[0.98]'
                       }`}
                   >
                     {isSubmitting ? (
@@ -291,7 +291,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className={`font-semibold flex items-center gap-2 text-sm transition-colors duration-300
                       ${isDark ? 'text-white' : 'text-gray-800'}`}>
-                      <MapPin className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                      <MapPin className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                       Address
                     </h3>
                     <p className={`text-sm mt-0.5 ml-6 transition-colors duration-300
@@ -327,7 +327,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className={`font-semibold flex items-center gap-2 text-sm transition-colors duration-300
                       ${isDark ? 'text-white' : 'text-gray-800'}`}>
-                      <Phone className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                      <Phone className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                       Phone
                     </h3>
                     <p className={`text-sm mt-0.5 ml-6 transition-colors duration-300
@@ -340,7 +340,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className={`font-semibold flex items-center gap-2 text-sm transition-colors duration-300
                       ${isDark ? 'text-white' : 'text-gray-800'}`}>
-                      <Mail className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                      <Mail className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                       Email
                     </h3>
                     <p className={`text-sm mt-0.5 ml-6 transition-colors duration-300
@@ -354,7 +354,7 @@ export default function ContactPage() {
                     ${isDark ? 'border-gray-700' : 'border-gray-100'}`}>
                     <h3 className={`font-semibold flex items-center gap-2 text-sm transition-colors duration-300
                       ${isDark ? 'text-white' : 'text-gray-800'}`}>
-                      <Clock className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                      <Clock className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                       Working Hours
                     </h3>
                     <p className={`text-sm mt-0.5 ml-6 transition-colors duration-300
@@ -362,7 +362,7 @@ export default function ContactPage() {
                       Monday - Saturday
                     </p>
                     <p className={`text-sm font-semibold ml-6 transition-colors duration-300
-                      ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`}>
+                      ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`}>
                       8:00 AM - 8:00 PM
                     </p>
                   </div>
@@ -383,7 +383,7 @@ export default function ContactPage() {
                   : 'bg-gray-50 border-gray-100'}`}>
                 <h3 className={`font-semibold flex items-center gap-2 text-sm transition-colors duration-300
                   ${isDark ? 'text-white' : 'text-gray-800'}`}>
-                  <Map className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                  <Map className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                   Find Us Here
                 </h3>
               </div>
@@ -406,15 +406,15 @@ export default function ContactPage() {
                 <div className={`flex flex-wrap gap-3 text-[10px] transition-colors duration-300
                   ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
                   <span className="flex items-center gap-1.5">
-                    <MapPin className={`w-3.5 h-3.5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                    <MapPin className={`w-3.5 h-3.5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                     Bahir Dar, Kebele 13
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Phone className={`w-3.5 h-3.5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                    <Phone className={`w-3.5 h-3.5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                     +251 58 320 4167
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Clock className={`w-3.5 h-3.5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                    <Clock className={`w-3.5 h-3.5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                     8:00 AM - 8:00 PM (Mon-Sat)
                   </span>
                 </div>

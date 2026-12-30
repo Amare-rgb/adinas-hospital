@@ -644,8 +644,8 @@ export default function AdminServicesAdinasGeneralPage() {
             onClick={() => handleOpenModal()}
             className={`rounded-lg px-4 py-2 text-sm transition-colors flex items-center gap-2
               ${isDark 
-                ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8] text-white' 
-                : 'bg-[#2A3380] hover:bg-[#1E3A8A] text-white'}`}
+                ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4] text-white' 
+                : 'bg-[#0F766E] hover:bg-[#115E59] text-white'}`}
           >
             <Plus className="w-4 h-4" />
             Add Service
@@ -667,9 +667,9 @@ export default function AdminServicesAdinasGeneralPage() {
                 placeholder="Search services..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className={`w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380] focus:border-transparent text-sm transition-colors duration-300
+                className={`w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent text-sm transition-colors duration-300
                   ${isDark 
-                    ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC]' 
+                    ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF]' 
                     : 'bg-white border-gray-300 text-gray-900'}`}
               />
             </div>
@@ -678,9 +678,9 @@ export default function AdminServicesAdinasGeneralPage() {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className={`pl-3 pr-8 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380] focus:border-transparent appearance-none text-sm transition-colors duration-300
+              className={`pl-3 pr-8 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent appearance-none text-sm transition-colors duration-300
                 ${isDark 
-                  ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#4A5BCC]' 
+                  ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#2DD4BF]' 
                   : 'bg-white border-gray-300 text-gray-900'}`}
             >
               <option value="">All Categories</option>
@@ -691,7 +691,7 @@ export default function AdminServicesAdinasGeneralPage() {
             <ChevronDown className={`absolute right-2 top-1/2 transform -translate-y-1/2 w-4 h-4 pointer-events-none ${isDark ? 'text-gray-500' : 'text-gray-400'}`} />
           </div>
           <div className={`text-sm flex items-center gap-2 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-            <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${isDark ? 'bg-[#4A5BCC]/20 text-[#4A5BCC]' : 'bg-[#2A3380]/10 text-[#2A3380]'}`}>
+            <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${isDark ? 'bg-[#2DD4BF]/20 text-[#2DD4BF]' : 'bg-[#0F766E]/10 text-[#0F766E]'}`}>
               {filteredServices.length}
             </span>
             service{filteredServices.length !== 1 ? 's' : ''}
@@ -730,7 +730,7 @@ export default function AdminServicesAdinasGeneralPage() {
       {/* Services Grid - With dark mode support */}
       {loading ? (
         <div className="flex items-center justify-center p-12">
-          <Loader2 className={`w-8 h-8 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} animate-spin`} />
+          <Loader2 className={`w-8 h-8 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} animate-spin`} />
         </div>
       ) : filteredServices.length === 0 ? (
         <div className={`border rounded-xl p-12 text-center transition-colors duration-300
@@ -749,8 +749,8 @@ export default function AdminServicesAdinasGeneralPage() {
               onClick={() => handleOpenModal()}
               className={`rounded-lg px-5 py-2 text-sm transition-colors
                 ${isDark 
-                  ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8] text-white' 
-                  : 'bg-[#2A3380] hover:bg-[#1E3A8A] text-white'}`}
+                  ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4] text-white' 
+                  : 'bg-[#0F766E] hover:bg-[#115E59] text-white'}`}
             >
               + Add Service
             </button>
@@ -761,7 +761,7 @@ export default function AdminServicesAdinasGeneralPage() {
           {filteredServices.map((service) => (
             <div key={service.id} className={`rounded-lg border overflow-hidden hover:shadow-md transition-all duration-300
               ${isDark 
-                ? 'bg-gray-800 border-gray-700 hover:shadow-[#4A5BCC]/20' 
+                ? 'bg-gray-800 border-gray-700 hover:shadow-[#2DD4BF]/20' 
                 : 'bg-white border-gray-200 hover:shadow-lg'}`}>
               {/* Service Image */}
               <div className={`relative h-40 ${isDark ? 'bg-gray-700' : 'bg-gray-100'}`}>
@@ -1016,8 +1016,8 @@ export default function AdminServicesAdinasGeneralPage() {
                           ? 'border-green-600 focus:border-green-500 focus:ring-1 focus:ring-green-500'
                           : 'border-green-400 focus:border-green-500 focus:ring-1 focus:ring-green-500'
                         : isDark
-                          ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
-                          : 'border-gray-200 focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'
+                          ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
+                          : 'border-gray-200 focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'
                     }`}
                     placeholder="Enter service name"
                     maxLength={100}
@@ -1050,15 +1050,15 @@ export default function AdminServicesAdinasGeneralPage() {
                     hasError('category')
                       ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                       : isDark
-                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
-                        : 'border-gray-200 focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'
+                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
+                        : 'border-gray-200 focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'
                   }`}
                 >
                   <option value="">Select category</option>
                   {categories.map(cat => (
                     <option key={cat} value={cat}>{cat}</option>
                   ))}
-                  <option value="new" className={isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}>
+                  <option value="new" className={isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}>
                     + Add New Category
                   </option>
                 </select>
@@ -1071,8 +1071,8 @@ export default function AdminServicesAdinasGeneralPage() {
               {showNewCategory && (
                 <div className={`flex gap-2 items-center border rounded-lg p-3
                   ${isDark 
-                    ? 'bg-[#4A5BCC]/10 border-[#4A5BCC]/20' 
-                    : 'bg-[#2A3380]/5 border-[#2A3380]/20'}`}>
+                    ? 'bg-[#2DD4BF]/10 border-[#2DD4BF]/20' 
+                    : 'bg-[#0F766E]/5 border-[#0F766E]/20'}`}>
                   <div className="flex-1">
                     <input
                       type="text"
@@ -1081,8 +1081,8 @@ export default function AdminServicesAdinasGeneralPage() {
                       placeholder="Enter new category name..."
                       className={`w-full rounded-lg border px-3 py-1.5 text-sm focus:ring-1 outline-none
                         ${isDark 
-                          ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-[#4A5BCC]' 
-                          : 'border-gray-300 focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'}`}
+                          ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-[#2DD4BF]' 
+                          : 'border-gray-300 focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'}`}
                       autoFocus
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') {
@@ -1097,8 +1097,8 @@ export default function AdminServicesAdinasGeneralPage() {
                     onClick={handleAddNewCategory}
                     className={`px-3 py-1.5 text-white text-sm font-medium rounded-lg transition-colors flex items-center gap-1
                       ${isDark 
-                        ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                        : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+                        ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                        : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Add
@@ -1138,8 +1138,8 @@ export default function AdminServicesAdinasGeneralPage() {
                           ? 'border-green-600 focus:border-green-500 focus:ring-1 focus:ring-green-500'
                           : 'border-green-400 focus:border-green-500 focus:ring-1 focus:ring-green-500'
                         : isDark
-                          ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
-                          : 'border-gray-200 focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'
+                          ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
+                          : 'border-gray-200 focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'
                     }`}
                     rows={2}
                     placeholder="Enter service description"
@@ -1181,8 +1181,8 @@ export default function AdminServicesAdinasGeneralPage() {
                             ? 'border-green-600 focus:border-green-500 focus:ring-1 focus:ring-green-500'
                             : 'border-green-400 focus:border-green-500 focus:ring-1 focus:ring-green-500'
                           : isDark
-                            ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
-                            : 'border-gray-200 focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'
+                            ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
+                            : 'border-gray-200 focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'
                       }`}
                       min="0"
                       step="0.01"
@@ -1219,8 +1219,8 @@ export default function AdminServicesAdinasGeneralPage() {
                             ? 'border-green-600 focus:border-green-500 focus:ring-1 focus:ring-green-500'
                             : 'border-green-400 focus:border-green-500 focus:ring-1 focus:ring-green-500'
                           : isDark
-                            ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
-                            : 'border-gray-200 focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'
+                            ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
+                            : 'border-gray-200 focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'
                       }`}
                       min="5"
                       step="5"
@@ -1262,10 +1262,10 @@ export default function AdminServicesAdinasGeneralPage() {
                     type="checkbox"
                     checked={formData.isActive}
                     onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
-                    className={`w-4 h-4 rounded focus:ring-[#2A3380] 
+                    className={`w-4 h-4 rounded focus:ring-[#0F766E] 
                       ${isDark 
-                        ? 'bg-gray-700 border-gray-600 text-[#4A5BCC]' 
-                        : 'text-[#2A3380]'}`}
+                        ? 'bg-gray-700 border-gray-600 text-[#2DD4BF]' 
+                        : 'text-[#0F766E]'}`}
                   />
                   <span className={`text-xs font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                     Active
@@ -1280,8 +1280,8 @@ export default function AdminServicesAdinasGeneralPage() {
                   disabled={uploading}
                   className={`flex-1 rounded-lg text-white disabled:opacity-50 text-sm font-medium px-4 py-2 transition-colors flex items-center justify-center gap-2
                     ${isDark 
-                      ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                      : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+                      ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                      : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
                 >
                   {uploading ? (
                     <>

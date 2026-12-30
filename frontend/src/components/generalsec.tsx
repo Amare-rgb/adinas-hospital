@@ -6,27 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageProvider";
 import { api } from "@/lib/api";
 import { useTheme } from "@/contexts/ThemeProvider"; // ✅ Correct import
-import { 
-  Heart, 
-  Users, 
-  Stethoscope, 
-  Clock, 
-  Building2, 
-  Award,
-  CheckCircle2,
-  ArrowRight,
-  Mail,
-  Send,
-  Microscope,
-  Pill,
-  Activity,
-  Bone,
-  Brain,
-  Baby,
-  Eye,
-  Syringe,
-  Loader2
-} from "lucide-react";
 
 // ============================================================
 // CONFIGURATION – Local image path
@@ -43,20 +22,16 @@ const MAX_SERVICES_TO_DISPLAY = 12;
 // SERVICE CARD COMPONENT - WITH DARK MODE SUPPORT
 // ============================================================
 function ServiceCard({ 
-  icon, 
   title, 
   description, 
   image, 
-  color,
   price,
   duration,
   onClick 
 }: { 
-  icon: React.ReactNode; 
   title: string; 
   description: string;
   image: string;
-  color: string;
   price?: number;
   duration?: number;
   onClick?: () => void;
@@ -70,8 +45,8 @@ function ServiceCard({
       onClick={onClick}
       className={`group p-6 rounded-2xl border transition-all duration-300 hover:-translate-y-1 overflow-hidden cursor-pointer
         ${isDark 
-          ? 'bg-gray-800/50 border-gray-700 hover:border-[#2A3380]/50 shadow-lg hover:shadow-[#2A3380]/20' 
-          : 'bg-white border-gray-100 hover:border-[#2A3380]/30 shadow-sm hover:shadow-xl'
+          ? 'bg-gray-800/50 border-gray-700 hover:border-[#0F766E]/50 shadow-lg hover:shadow-[#0F766E]/20' 
+          : 'bg-white border-gray-100 hover:border-[#0F766E]/30 shadow-sm hover:shadow-xl'
         }`}
     >
       {/* Service Image */}
@@ -101,25 +76,22 @@ function ServiceCard({
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-        <div className={`absolute top-3 right-3 w-10 h-10 rounded-full bg-[${color}]/90 flex items-center justify-center text-white`}>
-          {icon}
-        </div>
       </div>
-      <h3 className={`text-lg font-bold mb-2 ${isDark ? 'text-white' : 'text-[#1a1a1a]'}`}>
+      <h3 className={`text-lg font-bold mb-2 ${isDark ? 'text-white' : 'text-[#102A26]'}`}>
         {title}
       </h3>
       <p className={`text-sm leading-relaxed line-clamp-2 ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
         {description}
       </p>
       {price && (
-        <p className={`text-sm font-bold mt-2 ${isDark ? 'text-[#0EA5E9]' : 'text-[#2A3380]'}`}>
+        <p className={`text-sm font-bold mt-2 ${isDark ? 'text-[#0369A1]' : 'text-[#0F766E]'}`}>
           ${price.toFixed(2)}
           {duration && <span className={`text-xs font-normal ml-2 ${isDark ? 'text-gray-400' : 'text-gray-400'}`}>({duration} min)</span>}
         </p>
       )}
       <div className={`inline-flex items-center gap-1 mt-3 text-sm font-semibold transition-colors
-        ${isDark ? 'text-[#0EA5E9] hover:text-[#4A5BCC]' : 'text-[#2A3380] hover:text-[#0EA5E9]'}`}>
-        {t("general.learn_more") || "Learn More"} <ArrowRight className="w-4 h-4" />
+        ${isDark ? 'text-[#0369A1] hover:text-[#2DD4BF]' : 'text-[#0F766E] hover:text-[#0369A1]'}`}>
+        {t("general.learn_more") || "Learn More"}
       </div>
     </div>
   );
@@ -299,40 +271,6 @@ export function GeneralSec() {
     ];
   };
 
-  // Map service category to icon
-  const getServiceIcon = (category: string) => {
-    const lower = category?.toLowerCase() || '';
-    if (lower.includes('cardio') || lower.includes('heart')) return <Heart className="w-5 h-5" />;
-    if (lower.includes('brain') || lower.includes('neuro')) return <Brain className="w-5 h-5" />;
-    if (lower.includes('bone') || lower.includes('ortho')) return <Bone className="w-5 h-5" />;
-    if (lower.includes('pediatric') || lower.includes('baby')) return <Baby className="w-5 h-5" />;
-    if (lower.includes('eye') || lower.includes('ophthalm')) return <Eye className="w-5 h-5" />;
-    if (lower.includes('dental') || lower.includes('dent')) return <Syringe className="w-5 h-5" />;
-    if (lower.includes('lab') || lower.includes('diagnostic')) return <Microscope className="w-5 h-5" />;
-    if (lower.includes('pharmacy') || lower.includes('pill')) return <Pill className="w-5 h-5" />;
-    if (lower.includes('emergency')) return <Activity className="w-5 h-5" />;
-    if (lower.includes('therapy') || lower.includes('physical')) return <Users className="w-5 h-5" />;
-    if (lower.includes('preventive') || lower.includes('wellness')) return <Award className="w-5 h-5" />;
-    return <Stethoscope className="w-5 h-5" />;
-  };
-
-  // Map service category to color
-  const getServiceColor = (category: string) => {
-    const lower = category?.toLowerCase() || '';
-    if (lower.includes('cardio') || lower.includes('heart')) return '#2A3380';
-    if (lower.includes('brain') || lower.includes('neuro')) return '#0EA5E9';
-    if (lower.includes('bone') || lower.includes('ortho')) return '#10B981';
-    if (lower.includes('pediatric') || lower.includes('baby')) return '#F59E0B';
-    if (lower.includes('eye') || lower.includes('ophthalm')) return '#8B5CF6';
-    if (lower.includes('dental') || lower.includes('dent')) return '#EC4899';
-    if (lower.includes('lab') || lower.includes('diagnostic')) return '#3B82F6';
-    if (lower.includes('pharmacy') || lower.includes('pill')) return '#14B8A6';
-    if (lower.includes('emergency')) return '#EF4444';
-    if (lower.includes('therapy') || lower.includes('physical')) return '#8B5CF6';
-    if (lower.includes('preventive') || lower.includes('wellness')) return '#22C55E';
-    return '#2A3380';
-  };
-
   // Helper to build image URL
   const getImageUrl = (imagePath: string) => {
     if (!imagePath) return null;
@@ -377,7 +315,7 @@ export function GeneralSec() {
     ? 'bg-gray-900' 
     : 'bg-white';
   
-  const textColor = isDark ? 'text-white' : 'text-[#1a1a1a]';
+  const textColor = isDark ? 'text-white' : 'text-[#102A26]';
   const textSecondary = isDark ? 'text-gray-300' : 'text-gray-600';
 
   return (
@@ -391,9 +329,9 @@ export function GeneralSec() {
         className={`py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b ${sectionBg} relative overflow-hidden transition-colors duration-300`}
       >
         {/* Subtle background decoration - Adjusted for dark mode */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#2A3380]/5 via-transparent to-[#0EA5E9]/5 pointer-events-none" />
-        <div className={`absolute -top-40 -right-40 w-80 h-80 ${isDark ? 'bg-[#2A3380]/5' : 'bg-[#2A3380]/10'} rounded-full blur-3xl pointer-events-none`} />
-        <div className={`absolute -bottom-40 -left-40 w-80 h-80 ${isDark ? 'bg-[#0EA5E9]/5' : 'bg-[#0EA5E9]/10'} rounded-full blur-3xl pointer-events-none`} />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0F766E]/5 via-transparent to-[#0369A1]/5 pointer-events-none" />
+        <div className={`absolute -top-40 -right-40 w-80 h-80 ${isDark ? 'bg-[#0F766E]/5' : 'bg-[#0F766E]/10'} rounded-full blur-3xl pointer-events-none`} />
+        <div className={`absolute -bottom-40 -left-40 w-80 h-80 ${isDark ? 'bg-[#0369A1]/5' : 'bg-[#0369A1]/10'} rounded-full blur-3xl pointer-events-none`} />
 
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Main content: two-column layout */}
@@ -407,8 +345,8 @@ export function GeneralSec() {
             >
               {/* TITLE - With dark mode support */}
               <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight`}>
-                <span className="text-[#2A3380] dark:text-[#4A5BCC]">{t("hospital.name.adinas") || "Adinas"}</span>{" "}
-                <span className="text-[#0EA5E9] dark:text-[#38BDF8]">{t("hospital.name.general") || "General Hospital"}</span>
+                <span className="text-[#0F766E] dark:text-[#2DD4BF]">{t("hospital.name.adinas") || "Adinas"}</span>{" "}
+                <span className="text-[#0369A1] dark:text-[#38BDF8]">{t("hospital.name.general") || "General Hospital"}</span>
               </h2>
 
               {/* Description - With dark mode support */}
@@ -418,8 +356,7 @@ export function GeneralSec() {
 
               {/* Why Choose Us - Features - With dark mode support */}
               <div className="space-y-4">
-                <h3 className={`text-lg font-semibold ${textColor} flex items-center gap-2`}>
-                  <CheckCircle2 className="w-5 h-5 text-[#2A3380] dark:text-[#4A5BCC]" />
+                <h3 className={`text-lg font-semibold ${textColor}`}>
                   {t("general.why_choose_us") || "Why Choose Us?"}
                 </h3>
                 <div className="space-y-2.5">
@@ -432,10 +369,7 @@ export function GeneralSec() {
                     t("general.why_choose_6") || "High-Quality Facilities - Modern inpatient rooms and ICUs."
                   ].map((text, idx) => (
                     <div key={idx} className={`flex items-start gap-3 p-2 rounded-lg transition-colors
-                      ${isDark ? 'hover:bg-[#2A3380]/10' : 'hover:bg-[#2A3380]/5'}`}>
-                      <div className={`w-6 h-6 rounded-full ${isDark ? 'bg-[#2A3380]/20' : 'bg-[#2A3380]/10'} flex items-center justify-center flex-shrink-0 mt-0.5`}>
-                        <CheckCircle2 className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
-                      </div>
+                      ${isDark ? 'hover:bg-[#0F766E]/10' : 'hover:bg-[#0F766E]/5'}`}>
                       <span className={`text-sm ${textSecondary} leading-relaxed`}>
                         {text}
                       </span>
@@ -450,12 +384,11 @@ export function GeneralSec() {
                   href="/services"
                   className={`inline-flex items-center gap-2.5 px-8 py-3.5 font-semibold text-sm rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-95
                     ${isDark 
-                      ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8] text-white shadow-lg shadow-[#2A3380]/20 hover:shadow-xl hover:shadow-[#2A3380]/30' 
-                      : 'bg-[#2A3380] hover:bg-[#1E3A8A] text-white shadow-lg shadow-[#2A3380]/30 hover:shadow-xl hover:shadow-[#2A3380]/40'
+                      ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4] text-white shadow-lg shadow-[#0F766E]/20 hover:shadow-xl hover:shadow-[#0F766E]/30' 
+                      : 'bg-[#0F766E] hover:bg-[#115E59] text-white shadow-lg shadow-[#0F766E]/30 hover:shadow-xl hover:shadow-[#0F766E]/40'
                     }`}
                 >
                   <span>{t("general.cta") || "Discover Our Services"}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>
@@ -466,11 +399,11 @@ export function GeneralSec() {
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
               }`}
             >
-              <div className={`absolute -top-6 -right-6 w-64 h-64 ${isDark ? 'bg-[#2A3380]/10' : 'bg-[#2A3380]/20'} rounded-full blur-3xl opacity-70`} />
-              <div className={`absolute -bottom-6 -left-6 w-64 h-64 ${isDark ? 'bg-[#0EA5E9]/10' : 'bg-[#0EA5E9]/20'} rounded-full blur-3xl opacity-70`} />
-              <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 ${isDark ? 'bg-[#2A3380]/5' : 'bg-[#2A3380]/10'} rounded-full blur-3xl`} />
+              <div className={`absolute -top-6 -right-6 w-64 h-64 ${isDark ? 'bg-[#0F766E]/10' : 'bg-[#0F766E]/20'} rounded-full blur-3xl opacity-70`} />
+              <div className={`absolute -bottom-6 -left-6 w-64 h-64 ${isDark ? 'bg-[#0369A1]/10' : 'bg-[#0369A1]/20'} rounded-full blur-3xl opacity-70`} />
+              <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 ${isDark ? 'bg-[#0F766E]/5' : 'bg-[#0F766E]/10'} rounded-full blur-3xl`} />
 
-              <div className={`relative rounded-2xl overflow-hidden shadow-2xl ${isDark ? 'shadow-[#2A3380]/10' : 'shadow-[#2A3380]/15'} ${isDark ? 'bg-gray-800' : 'bg-white'}`}>
+              <div className={`relative rounded-2xl overflow-hidden shadow-2xl ${isDark ? 'shadow-[#0F766E]/10' : 'shadow-[#0F766E]/15'} ${isDark ? 'bg-gray-800' : 'bg-white'}`}>
                 <div className="aspect-[4/3] relative">
                   <Image
                     src={GENERAL_IMAGE.src}
@@ -498,14 +431,14 @@ export function GeneralSec() {
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Section Header - Centered - With dark mode support */}
           <div className="text-center mb-12">
-            <div className={`inline-flex items-center gap-2 px-4 py-1.5 ${isDark ? 'bg-[#2A3380]/20' : 'bg-[#2A3380]/10'} rounded-full mb-4`}>
-              <span className={`text-xs font-semibold ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} uppercase tracking-wider`}>
+            <div className={`inline-flex items-center gap-2 px-4 py-1.5 ${isDark ? 'bg-[#0F766E]/20' : 'bg-[#0F766E]/10'} rounded-full mb-4`}>
+              <span className={`text-xs font-semibold ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} uppercase tracking-wider`}>
                 {t("hospital.dept.badge") || "Our Services"}
               </span>
             </div>
             <h2 className={`text-3xl sm:text-4xl font-bold ${textColor}`}>
-              <span className="text-[#0EA5E9] dark:text-[#38BDF8]">{t("hospital.sec_services.title") || "Healthcare"}</span>{" "}
-              <span className="text-[#2A3380] dark:text-[#4A5BCC]">{t("hospital.sec_services.subtitle") || "Services"}</span>
+              <span className="text-[#0369A1] dark:text-[#38BDF8]">{t("hospital.sec_services.title") || "Healthcare"}</span>{" "}
+              <span className="text-[#0F766E] dark:text-[#2DD4BF]">{t("hospital.sec_services.subtitle") || "Services"}</span>
             </h2>
             <p className={`${textSecondary} text-sm sm:text-base mt-2 max-w-2xl mx-auto`}>
               {t("hospital.sec_services.description") || "We offer a wide range of medical services to meet all your healthcare needs."}
@@ -515,22 +448,20 @@ export function GeneralSec() {
           {/* Loading State */}
           {loading ? (
             <div className="flex flex-col items-center justify-center py-12">
-              <Loader2 className={`w-12 h-12 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} animate-spin`} />
-              <p className={`text-sm ${textSecondary} mt-4`}>{t("doctors.status_loading") || "Loading services..."}</p>
+              <p className={`text-sm ${textSecondary}`}>{t("doctors.status_loading") || "Loading services..."}</p>
             </div>
           ) : error ? (
             <div className="text-center py-12">
               <p className={isDark ? 'text-red-400' : 'text-red-500'}>{error}</p>
               <button 
                 onClick={() => window.location.reload()} 
-                className={`mt-2 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} hover:underline`}
+                className={`mt-2 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} hover:underline`}
               >
                 {t("departments.try_again") || "Retry"}
               </button>
             </div>
           ) : displayServices.length === 0 ? (
             <div className="text-center py-12">
-              <Building2 className={`w-16 h-16 mx-auto mb-4 ${isDark ? 'text-gray-600' : 'text-gray-300'}`} />
               <p className={isDark ? 'text-gray-400' : 'text-gray-500'}>
                 {t("departments.empty_message") || "No services available at this time."}
               </p>
@@ -539,18 +470,14 @@ export function GeneralSec() {
             /* Services Grid */
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {displayServices.map((service) => {
-                const icon = getServiceIcon(service.category || service.name);
-                const color = getServiceColor(service.category || service.name);
                 const imageUrl = getImageUrl(service.image);
                 
                 return (
                   <ServiceCard
                     key={service.id}
-                    icon={icon}
                     title={service.name}
                     description={service.description}
                     image={imageUrl || ''}
-                    color={color}
                     price={service.price}
                     duration={service.duration}
                     onClick={() => {
@@ -568,12 +495,11 @@ export function GeneralSec() {
               href="/services"
               className={`inline-flex items-center gap-2.5 px-8 py-3.5 border-2 font-semibold text-sm rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-95
                 ${isDark 
-                  ? 'border-[#4A5BCC] text-[#4A5BCC] hover:bg-[#4A5BCC] hover:text-white' 
-                  : 'border-[#2A3380] text-[#2A3380] hover:bg-[#2A3380] hover:text-white'
+                  ? 'border-[#2DD4BF] text-[#2DD4BF] hover:bg-[#2DD4BF] hover:text-white' 
+                  : 'border-[#0F766E] text-[#0F766E] hover:bg-[#0F766E] hover:text-white'
                 }`}
             >
               <span>{t("hospital.sec_services.view_all_btn") || "View All Services"}</span>
-              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -585,16 +511,13 @@ export function GeneralSec() {
       <section className={`py-8 sm:py-12 px-4 sm:px-6 lg:px-8 ${isDark ? 'bg-gray-800' : 'bg-white'} border-t ${isDark ? 'border-gray-700' : 'border-gray-100'} transition-colors duration-300`}>
         <div className="max-w-3xl mx-auto relative z-10">
           {subscribed ? (
-            <div className="text-center text-[#2A3380] dark:text-[#4A5BCC]">
-              <div className="flex items-center justify-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#0EA5E9] dark:text-[#38BDF8]" />
-                <span className={`font-semibold ${isDark ? 'text-white' : 'text-[#1a1a1a]'}`}>Thank you for subscribing!</span>
-              </div>
+            <div className="text-center text-[#0F766E] dark:text-[#2DD4BF]">
+              <span className={`font-semibold ${isDark ? 'text-white' : 'text-[#102A26]'}`}>Thank you for subscribing!</span>
             </div>
           ) : (
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <div className="text-center sm:text-left">
-                <h3 className={`text-sm font-semibold ${isDark ? 'text-white' : 'text-[#1a1a1a]'}`}>
+                <h3 className={`text-sm font-semibold ${isDark ? 'text-white' : 'text-[#102A26]'}`}>
                   Subscribe to our news
                 </h3>
               </div>
@@ -607,20 +530,19 @@ export function GeneralSec() {
                   required
                   className={`px-4 py-2 text-sm rounded-full border transition-all w-full sm:w-64
                     ${isDark 
-                      ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-[#4A5BCC]' 
-                      : 'bg-gray-50 border-gray-200 text-gray-700 placeholder-gray-400 focus:ring-2 focus:ring-[#2A3380]'
+                      ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-[#2DD4BF]' 
+                      : 'bg-gray-50 border-gray-200 text-gray-700 placeholder-gray-400 focus:ring-2 focus:ring-[#0F766E]'
                     } focus:border-transparent focus:outline-none`}
                 />
                 <button
                   type="submit"
                   className={`px-5 py-2 text-sm font-semibold rounded-full transition-all duration-300 shadow-lg flex items-center justify-center gap-1.5
                     ${isDark 
-                      ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8] text-white shadow-[#2A3380]/20 hover:shadow-xl hover:shadow-[#2A3380]/30' 
-                      : 'bg-[#2A3380] hover:bg-[#1E3A8A] text-white shadow-[#2A3380]/30 hover:shadow-xl hover:shadow-[#2A3380]/40'
+                      ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4] text-white shadow-[#0F766E]/20 hover:shadow-xl hover:shadow-[#0F766E]/30' 
+                      : 'bg-[#0F766E] hover:bg-[#115E59] text-white shadow-[#0F766E]/30 hover:shadow-xl hover:shadow-[#0F766E]/40'
                     }`}
                 >
                   <span>Subscribe</span>
-                  <Send className="w-3.5 h-3.5" />
                 </button>
               </form>
             </div>

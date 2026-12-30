@@ -679,8 +679,8 @@ export default function AdminBlogPage() {
             onClick={() => handleOpenModal()}
             className={`rounded-lg px-4 py-2 text-sm transition-colors flex items-center gap-2 shadow-sm hover:shadow-md
               ${isDark 
-                ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8] text-white' 
-                : 'bg-[#2A3380] hover:bg-[#1E3A8A] text-white'}`}
+                ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4] text-white' 
+                : 'bg-[#0F766E] hover:bg-[#115E59] text-white'}`}
           >
             <Plus className="w-4 h-4" />
             New Post
@@ -702,7 +702,7 @@ export default function AdminBlogPage() {
                 placeholder="Search blog posts..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className={`w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380]/50 focus:border-[#2A3380] text-sm transition-colors
+                className={`w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E]/50 focus:border-[#0F766E] text-sm transition-colors
                   ${isDark 
                     ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' 
                     : 'bg-white border-gray-300 text-gray-900'}`}
@@ -714,7 +714,7 @@ export default function AdminBlogPage() {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className={`pl-3 pr-8 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380]/50 focus:border-[#2A3380] appearance-none text-sm transition-colors
+              className={`pl-3 pr-8 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E]/50 focus:border-[#0F766E] appearance-none text-sm transition-colors
                 ${isDark 
                   ? 'bg-gray-700 border-gray-600 text-white' 
                   : 'bg-white border-gray-300 text-gray-900'}`}
@@ -731,7 +731,7 @@ export default function AdminBlogPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className={`pl-3 pr-8 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380]/50 focus:border-[#2A3380] appearance-none text-sm transition-colors
+              className={`pl-3 pr-8 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E]/50 focus:border-[#0F766E] appearance-none text-sm transition-colors
                 ${isDark 
                   ? 'bg-gray-700 border-gray-600 text-white' 
                   : 'bg-white border-gray-300 text-gray-900'}`}
@@ -779,7 +779,7 @@ export default function AdminBlogPage() {
       {/* Posts Grid - With dark mode support */}
       {loading ? (
         <div className="flex items-center justify-center p-12" aria-label="Loading">
-          <Loader2 className={`w-8 h-8 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} animate-spin`} />
+          <Loader2 className={`w-8 h-8 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} animate-spin`} />
         </div>
       ) : filteredPosts.length === 0 ? (
         <div className={`border rounded-xl p-12 text-center transition-colors duration-300
@@ -800,8 +800,8 @@ export default function AdminBlogPage() {
               onClick={() => handleOpenModal()}
               className={`rounded-lg px-5 py-2 text-sm transition-colors shadow-sm hover:shadow-md
                 ${isDark 
-                  ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8] text-white' 
-                  : 'bg-[#2A3380] hover:bg-[#1E3A8A] text-white'}`}
+                  ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4] text-white' 
+                  : 'bg-[#0F766E] hover:bg-[#115E59] text-white'}`}
             >
               + New Post
             </button>
@@ -812,7 +812,7 @@ export default function AdminBlogPage() {
           {filteredPosts.map((post) => (
             <div key={post.id} className={`rounded-lg border overflow-hidden hover:shadow-md transition-all duration-300
               ${isDark 
-                ? 'bg-gray-800 border-gray-700 hover:shadow-[#4A5BCC]/20' 
+                ? 'bg-gray-800 border-gray-700 hover:shadow-[#2DD4BF]/20' 
                 : 'bg-white border-gray-200 hover:shadow-lg'}`}>
               {/* Post Image/Video */}
               <div className="relative h-48 bg-gray-100 dark:bg-gray-700">
@@ -850,7 +850,7 @@ export default function AdminBlogPage() {
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
                     post.videoUrl 
                       ? 'bg-black/50 dark:bg-black/70 text-white' 
-                      : 'bg-[#2A3380]/70 dark:bg-[#4A5BCC]/70 text-white'
+                      : 'bg-[#0F766E]/70 dark:bg-[#2DD4BF]/70 text-white'
                   }`}>
                     {post.videoUrl ? '🎬 Video' : '📷 Image'}
                   </span>
@@ -916,8 +916,8 @@ export default function AdminBlogPage() {
                           ? 'text-gray-400 hover:bg-gray-700' 
                           : 'text-gray-500 hover:bg-gray-100'
                         : isDark
-                          ? 'text-[#4A5BCC] hover:bg-[#4A5BCC]/10'
-                          : 'text-[#2A3380] hover:bg-[#2A3380]/10'
+                          ? 'text-[#2DD4BF] hover:bg-[#2DD4BF]/10'
+                          : 'text-[#0F766E] hover:bg-[#0F766E]/10'
                     }`}
                   >
                     {post.isPublished ? 'Unpublish' : 'Publish'}
@@ -926,8 +926,8 @@ export default function AdminBlogPage() {
                     onClick={() => handleOpenModal(post)}
                     className={`flex-1 text-[10px] font-medium px-2 py-1 rounded transition-colors
                       ${isDark 
-                        ? 'text-[#4A5BCC] hover:bg-[#4A5BCC]/10 hover:text-[#5B6BD8]' 
-                        : 'text-[#2A3380] hover:bg-[#2A3380]/10 hover:text-[#1E3A8A]'}`}
+                        ? 'text-[#2DD4BF] hover:bg-[#2DD4BF]/10 hover:text-[#5EEAD4]' 
+                        : 'text-[#0F766E] hover:bg-[#0F766E]/10 hover:text-[#115E59]'}`}
                   >
                     ✏️ Edit
                   </button>
@@ -967,12 +967,12 @@ export default function AdminBlogPage() {
               <h3 className={`text-sm font-semibold flex items-center gap-2 ${isDark ? 'text-white' : 'text-gray-800'}`}>
                 {editingPost ? (
                   <>
-                    <Pencil className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                    <Pencil className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                     Edit Post
                   </>
                 ) : (
                   <>
-                    <Plus className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                    <Plus className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                     New Post
                   </>
                 )}
@@ -1000,8 +1000,8 @@ export default function AdminBlogPage() {
                     hasError('title')
                       ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                       : isDark
-                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
-                        : 'border-gray-200 focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'
+                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
+                        : 'border-gray-200 focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'
                   }`}
                   placeholder="Enter blog title"
                   maxLength={200}
@@ -1027,8 +1027,8 @@ export default function AdminBlogPage() {
                     hasError('category')
                       ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                       : isDark
-                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
-                        : 'border-gray-200 focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'
+                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
+                        : 'border-gray-200 focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'
                   }`}
                 >
                   <option value="">Select category</option>
@@ -1054,8 +1054,8 @@ export default function AdminBlogPage() {
                     hasError('excerpt')
                       ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                       : isDark
-                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
-                        : 'border-gray-200 focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'
+                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
+                        : 'border-gray-200 focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'
                   }`}
                   rows={2}
                   placeholder="Brief summary"
@@ -1082,8 +1082,8 @@ export default function AdminBlogPage() {
                     hasError('content')
                       ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                       : isDark
-                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
-                        : 'border-gray-200 focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'
+                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
+                        : 'border-gray-200 focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'
                   }`}
                   rows={6}
                   placeholder="Write your content here..."
@@ -1116,8 +1116,8 @@ export default function AdminBlogPage() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${
                       formData.mediaType === 'image'
                         ? isDark
-                          ? 'bg-[#4A5BCC] text-white'
-                          : 'bg-[#2A3380] text-white'
+                          ? 'bg-[#2DD4BF] text-white'
+                          : 'bg-[#0F766E] text-white'
                         : isDark
                           ? 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                           : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -1136,8 +1136,8 @@ export default function AdminBlogPage() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${
                       formData.mediaType === 'video'
                         ? isDark
-                          ? 'bg-[#4A5BCC] text-white'
-                          : 'bg-[#2A3380] text-white'
+                          ? 'bg-[#2DD4BF] text-white'
+                          : 'bg-[#0F766E] text-white'
                         : isDark
                           ? 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                           : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -1167,7 +1167,7 @@ export default function AdminBlogPage() {
                     className={`border-2 border-dashed rounded-lg p-4 text-center cursor-pointer transition-colors ${
                       previewImage 
                         ? isDark ? 'border-green-700 bg-green-900/20' : 'border-green-400 bg-green-50'
-                        : isDark ? 'border-gray-600 hover:border-[#4A5BCC]' : 'border-gray-300 hover:border-[#2A3380]'
+                        : isDark ? 'border-gray-600 hover:border-[#2DD4BF]' : 'border-gray-300 hover:border-[#0F766E]'
                     }`}
                   >
                     {previewImage ? (
@@ -1228,8 +1228,8 @@ export default function AdminBlogPage() {
                       hasError('videoUrl')
                         ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                         : isDark
-                          ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
-                          : 'border-gray-200 focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'
+                          ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
+                          : 'border-gray-200 focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'
                     }`}
                     placeholder="https://www.youtube.com/watch?v=... or https://vimeo.com/..."
                   />
@@ -1261,8 +1261,8 @@ export default function AdminBlogPage() {
                     onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTag())}
                     className={`flex-1 rounded-lg border px-3 py-1.5 text-sm outline-none transition-colors
                       ${isDark 
-                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]' 
-                        : 'border-gray-200 focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'}`}
+                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]' 
+                        : 'border-gray-200 focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'}`}
                     placeholder="Add tag"
                   />
                   <button
@@ -1270,8 +1270,8 @@ export default function AdminBlogPage() {
                     onClick={handleAddTag}
                     className={`px-3 py-1.5 rounded-lg transition-colors text-sm
                       ${isDark 
-                        ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8] text-white' 
-                        : 'bg-[#2A3380] hover:bg-[#1E3A8A] text-white'}`}
+                        ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4] text-white' 
+                        : 'bg-[#0F766E] hover:bg-[#115E59] text-white'}`}
                   >
                     Add
                   </button>
@@ -1283,14 +1283,14 @@ export default function AdminBlogPage() {
                         key={tag}
                         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs
                           ${isDark 
-                            ? 'bg-[#4A5BCC]/20 text-[#4A5BCC]' 
-                            : 'bg-[#2A3380]/10 text-[#2A3380]'}`}
+                            ? 'bg-[#2DD4BF]/20 text-[#2DD4BF]' 
+                            : 'bg-[#0F766E]/10 text-[#0F766E]'}`}
                       >
                         #{tag}
                         <button
                           type="button"
                           onClick={() => handleRemoveTag(tag)}
-                          className={isDark ? 'hover:text-[#5B6BD8]' : 'hover:text-[#1E3A8A]'}
+                          className={isDark ? 'hover:text-[#5EEAD4]' : 'hover:text-[#115E59]'}
                         >
                           <X className="w-2.5 h-2.5" />
                         </button>
@@ -1329,8 +1329,8 @@ export default function AdminBlogPage() {
                     type="checkbox"
                     checked={formData.isPublished}
                     onChange={(e) => setFormData(prev => ({ ...prev, isPublished: e.target.checked }))}
-                    className={`w-4 h-4 rounded focus:ring-[#2A3380] 
-                      ${isDark ? 'bg-gray-700 border-gray-600 text-[#4A5BCC]' : 'text-[#2A3380]'}`}
+                    className={`w-4 h-4 rounded focus:ring-[#0F766E] 
+                      ${isDark ? 'bg-gray-700 border-gray-600 text-[#2DD4BF]' : 'text-[#0F766E]'}`}
                   />
                   <span className={`text-xs font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                     Publish immediately
@@ -1345,8 +1345,8 @@ export default function AdminBlogPage() {
                   disabled={uploadingMedia || isSubmitting}
                   className={`flex-1 rounded-lg text-white text-sm font-medium px-4 py-1.5 transition-colors flex items-center justify-center gap-2 shadow-sm hover:shadow-md disabled:opacity-50
                     ${isDark 
-                      ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                      : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+                      ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                      : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
                 >
                   {uploadingMedia || isSubmitting ? (
                     <>

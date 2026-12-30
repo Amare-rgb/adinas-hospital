@@ -45,7 +45,7 @@ export function Footer() {
   return (
     <footer
       ref={footerRef}
-      className={`w-full bg-[#1e2761] dark:bg-[#151c48] text-white font-sans pt-12 pb-8 px-8 md:px-16 border-t border-[#2A3380] transition-all duration-700 ease-out ${
+      className={`w-full bg-[#0b3b36] dark:bg-[#071512] text-white font-sans pt-12 pb-8 px-8 md:px-16 border-t border-white/10 transition-all duration-700 ease-out ${
         isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       }`}
     >
@@ -62,7 +62,7 @@ export function Footer() {
                 <span className="font-semibold text-white">
                   Adinas
                 </span>{" "}
-                <span className="text-[#38BDF8]">General Hospital</span>
+                <span className="text-[#5eead4]">General Hospital</span>
               </span>
             </Link>
             <p className="text-slate-300 text-sm mt-3 max-w-xs">
@@ -79,7 +79,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#about"
-                  className="hover:text-[#38BDF8] transition-colors"
+                  className="hover:text-[#5eead4] transition-colors"
                 >
                   {t("nav.about_us")}
                 </Link>
@@ -87,7 +87,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/hospital#departments"
-                  className="hover:text-[#38BDF8] transition-colors"
+                  className="hover:text-[#5eead4] transition-colors"
                 >
                   {t("footer.hospital_departments")}
                 </Link>
@@ -106,19 +106,19 @@ export function Footer() {
             <ul className="space-y-3 text-white font-normal text-base">
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-slate-300 shrink-0 mt-0.5" />
-                <span className="hover:text-[#38BDF8] transition-colors">
+                <span className="hover:text-[#5eead4] transition-colors">
                   {t("footer.address")}
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <Phone className="w-4 h-4 text-slate-300 shrink-0 mt-0.5" />
-                <span className="hover:text-[#38BDF8] transition-colors">
+                <span className="hover:text-[#5eead4] transition-colors">
                   +251 58 320 4167
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="w-4 h-4 text-slate-300 shrink-0 mt-0.5" />
-                <span className="hover:text-[#38BDF8] transition-colors">
+                <span className="hover:text-[#5eead4] transition-colors">
                   info@adinasgeneralhospital.com
                 </span>
               </li>
@@ -154,7 +154,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Section: Copyright - REMOVED Privacy Policy and Terms of Use */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-slate-300 text-sm pt-8 border-t border-[#2A3380]">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-slate-300 text-sm pt-8 border-t border-white/10">
           <div className="flex flex-wrap items-center gap-6">
             <span>© 2026 Adinas General Hospital. All Rights Reserved.</span>
             {/* REMOVED: Privacy Policy */}
@@ -163,14 +163,14 @@ export function Footer() {
 
           {/* Compliance Badges */}
           <div className="flex items-center gap-3">
-            <div className="flex items-center bg-[#151c48] text-white text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-sm gap-1.5 border border-white/10">
+            <div className="flex items-center bg-[#0a2a26] text-white text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-sm gap-1.5 border border-white/10">
               <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor">
                 <path d="M6 0L0 2.5V6.5C0 10.2 2.6 13.6 6 14C9.4 13.6 12 10.2 12 6.5V2.5L6 0ZM6 7V11H5V7H3V6H9V7H6Z" />
               </svg>
               <span>ISO</span>
               <span className="text-[8px] font-light tracking-normal opacity-80">GMP</span>
             </div>
-            <div className="w-6 h-6 rounded-full bg-[#151c48] flex items-center justify-center text-white text-[6px] font-bold relative border border-white/10">
+            <div className="w-6 h-6 rounded-full bg-[#0a2a26] flex items-center justify-center text-white text-[6px] font-bold relative border border-white/10">
               <span>Q</span>
               <div className="absolute inset-0 border border-dashed border-white/40 rounded-full scale-110" />
             </div>

@@ -77,7 +77,7 @@ export default function DepartmentsPage() {
         <main className="pt-32">
           <div className="container mx-auto px-4 py-20">
             <div className="flex flex-col items-center justify-center text-center">
-              <Loader2 className={`w-12 h-12 animate-spin ${isDark ? 'text-[#4A5BCC]' : 'text-primary'} mb-4`} />
+              <Loader2 className={`w-12 h-12 animate-spin ${isDark ? 'text-[#2DD4BF]' : 'text-primary'} mb-4`} />
               <h2 className={`text-xl font-semibold ${isDark ? 'text-white' : 'text-foreground'}`}>
                 {t("departments.loading") || "Loading Departments..."}
               </h2>
@@ -108,7 +108,7 @@ export default function DepartmentsPage() {
               onClick={() => window.location.reload()}
               className={`px-6 py-3 rounded-lg transition hover:opacity-90
                 ${isDark 
-                  ? 'bg-[#4A5BCC] text-white hover:bg-[#5B6BD8]' 
+                  ? 'bg-[#2DD4BF] text-white hover:bg-[#5EEAD4]' 
                   : 'bg-primary text-primary-foreground'
                 }`}
             >
@@ -131,15 +131,15 @@ export default function DepartmentsPage() {
             : 'bg-gradient-to-r from-blue-50 via-white to-blue-50'
           }`}>
           <div className="absolute inset-0 opacity-5">
-            <div className={`absolute top-20 left-10 w-64 h-64 rounded-full ${isDark ? 'bg-[#4A5BCC]/20' : 'bg-primary/30'} blur-3xl`} />
+            <div className={`absolute top-20 left-10 w-64 h-64 rounded-full ${isDark ? 'bg-[#2DD4BF]/20' : 'bg-primary/30'} blur-3xl`} />
             <div className={`absolute bottom-20 right-10 w-96 h-96 rounded-full ${isDark ? 'bg-[#38BDF8]/20' : 'bg-blue-500/20'} blur-3xl`} />
           </div>
           
           <div className="container mx-auto px-4 py-10 md:py-14 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
-              <div className={`inline-flex items-center gap-2 px-4 py-2 ${isDark ? 'bg-[#4A5BCC]/20' : 'bg-primary/10'} backdrop-blur-sm rounded-full mb-3`}>
-                <Building2 className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-primary'}`} />
-                <span className={`text-sm font-medium ${isDark ? 'text-[#4A5BCC]' : 'text-primary'}`}>
+              <div className={`inline-flex items-center gap-2 px-4 py-2 ${isDark ? 'bg-[#2DD4BF]/20' : 'bg-primary/10'} backdrop-blur-sm rounded-full mb-3`}>
+                <Building2 className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-primary'}`} />
+                <span className={`text-sm font-medium ${isDark ? 'text-[#2DD4BF]' : 'text-primary'}`}>
                   {t("departments.badge") || "Medical Services"}
                 </span>
               </div>
@@ -185,7 +185,7 @@ export default function DepartmentsPage() {
                       <Link
                         key={department.id}
                         href={`/departments/dtail?id=${department.id}`}
-                        className={`group ${isDark ? 'bg-gray-800 border-gray-700 hover:border-[#4A5BCC]/50' : 'bg-card border-border hover:border-primary/50'} border rounded-2xl p-5 transition-all hover:shadow-lg hover:-translate-y-1`}
+                        className={`group ${isDark ? 'bg-gray-800 border-gray-700 hover:border-[#2DD4BF]/50' : 'bg-card border-border hover:border-primary/50'} border rounded-2xl p-5 transition-all hover:shadow-lg hover:-translate-y-1`}
                       >
                         <div className="flex items-start gap-3">
                           <div className={`flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center ${bgColor} border ${borderColor}`}>
@@ -193,14 +193,14 @@ export default function DepartmentsPage() {
                           </div>
                           
                           <div className="flex-1 min-w-0">
-                            <h3 className={`font-bold ${isDark ? 'text-white group-hover:text-[#4A5BCC]' : 'text-foreground group-hover:text-primary'} text-base transition-colors`}>
+                            <h3 className={`font-bold ${isDark ? 'text-white group-hover:text-[#2DD4BF]' : 'text-foreground group-hover:text-primary'} text-base transition-colors`}>
                               {department.name}
                             </h3>
                             <p className={`text-xs mt-1 line-clamp-2 ${isDark ? 'text-gray-400' : 'text-foreground/60'}`}>
                               {department.description || `${department.name} ${t("departments.default_description") || "department providing specialized care"}`}
                             </p>
                             
-                            <div className={`flex items-center gap-2 mt-2 text-xs font-medium ${isDark ? 'text-[#4A5BCC]' : 'text-primary'}`}>
+                            <div className={`flex items-center gap-2 mt-2 text-xs font-medium ${isDark ? 'text-[#2DD4BF]' : 'text-primary'}`}>
                               <span>{t("departments.learn_more") || "Learn More"}</span>
                               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                             </div>

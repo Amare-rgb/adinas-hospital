@@ -185,8 +185,8 @@ export default function AboutUsPage() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border mb-6
               ${isDark 
-                ? 'bg-[#4A5BCC]/20 text-[#4A5BCC] border-[#4A5BCC]/30' 
-                : 'bg-[#2A3380]/10 text-[#2A3380] border-[#2A3380]/20'}`}>
+                ? 'bg-[#2DD4BF]/20 text-[#2DD4BF] border-[#2DD4BF]/30' 
+                : 'bg-[#0F766E]/10 text-[#0F766E] border-[#0F766E]/20'}`}>
               <Building2 className="w-3.5 h-3.5" />
               <span>Adinas Group</span>
             </div>
@@ -226,8 +226,8 @@ export default function AboutUsPage() {
                       className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group ${
                         activeSection === section.id
                           ? isDark
-                            ? "bg-[#4A5BCC]/20 text-[#4A5BCC] border-l-2 border-[#4A5BCC]"
-                            : "bg-[#2A3380]/10 text-[#2A3380] border-l-2 border-[#2A3380]"
+                            ? "bg-[#2DD4BF]/20 text-[#2DD4BF] border-l-2 border-[#2DD4BF]"
+                            : "bg-[#0F766E]/10 text-[#0F766E] border-l-2 border-[#0F766E]"
                           : isDark
                             ? "text-gray-400 hover:bg-gray-800 hover:text-gray-200 border-l-2 border-transparent"
                             : "text-gray-500 hover:bg-gray-100 hover:text-gray-800 border-l-2 border-transparent"
@@ -235,7 +235,7 @@ export default function AboutUsPage() {
                     >
                       <Icon className={`w-4 h-4 shrink-0 transition-colors ${
                         activeSection === section.id
-                          ? isDark ? "text-[#4A5BCC]" : "text-[#2A3380]"
+                          ? isDark ? "text-[#2DD4BF]" : "text-[#0F766E]"
                           : isDark ? "text-gray-500 group-hover:text-gray-300" : "text-gray-400 group-hover:text-gray-600"
                       }`} />
                       <span className="truncate">{section.label}</span>
@@ -251,8 +251,8 @@ export default function AboutUsPage() {
               <AnimatedSection id="what-is-afilas" className="scroll-mt-28">
                 <div className="flex items-center gap-3 mb-6">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center
-                    ${isDark ? 'bg-[#4A5BCC]/20' : 'bg-[#2A3380]/10'}`}>
-                    <BookOpen className={`w-5 h-5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                    ${isDark ? 'bg-[#2DD4BF]/20' : 'bg-[#0F766E]/10'}`}>
+                    <BookOpen className={`w-5 h-5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                   </div>
                   <h2 className={`text-2xl sm:text-3xl font-extrabold tracking-tight transition-colors duration-300
                     ${isDark ? 'text-white' : 'text-gray-900'}`}>
@@ -278,13 +278,13 @@ export default function AboutUsPage() {
                       key={i}
                       className={`relative p-5 rounded-2xl border transition-all group
                         ${isDark 
-                          ? 'bg-gray-800 border-gray-700 hover:border-[#4A5BCC]/30' 
-                          : 'bg-white border-gray-200 hover:border-[#2A3380]/30'}`}
+                          ? 'bg-gray-800 border-gray-700 hover:border-[#2DD4BF]/30' 
+                          : 'bg-white border-gray-200 hover:border-[#0F766E]/30'}`}
                     >
                       <span className={`text-3xl font-black absolute top-3 right-4 transition-colors
                         ${isDark 
-                          ? 'text-[#4A5BCC]/10 group-hover:text-[#4A5BCC]/20' 
-                          : 'text-[#2A3380]/10 group-hover:text-[#2A3380]/20'}`}>
+                          ? 'text-[#2DD4BF]/10 group-hover:text-[#2DD4BF]/20' 
+                          : 'text-[#0F766E]/10 group-hover:text-[#0F766E]/20'}`}>
                         {item.year}
                       </span>
                       <p className={`text-sm font-bold ${isDark ? 'text-white' : 'text-gray-800'}`}>
@@ -302,8 +302,8 @@ export default function AboutUsPage() {
               <AnimatedSection id="vision-mission" className="scroll-mt-28">
                 <div className="flex items-center gap-3 mb-6">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center
-                    ${isDark ? 'bg-[#4A5BCC]/20' : 'bg-[#2A3380]/10'}`}>
-                    <Eye className={`w-5 h-5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                    ${isDark ? 'bg-[#2DD4BF]/20' : 'bg-[#0F766E]/10'}`}>
+                    <Eye className={`w-5 h-5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                   </div>
                   <h2 className={`text-2xl sm:text-3xl font-extrabold tracking-tight transition-colors duration-300
                     ${isDark ? 'text-white' : 'text-gray-900'}`}>
@@ -315,8 +315,8 @@ export default function AboutUsPage() {
                   {/* Vision Card */}
                   <div className={`relative p-8 rounded-3xl overflow-hidden
                     ${isDark 
-                      ? 'bg-[#4A5BCC] text-white' 
-                      : 'bg-[#2A3380] text-white'}`}>
+                      ? 'bg-[#2DD4BF] text-white' 
+                      : 'bg-[#0F766E] text-white'}`}>
                     <div className="absolute top-0 right-0 w-40 h-40 rounded-full bg-white/5 blur-2xl -translate-y-1/2 translate-x-1/2" />
                     <div className="relative z-10">
                       <div className="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center mb-5">
@@ -335,11 +335,11 @@ export default function AboutUsPage() {
                       ? 'bg-gray-800 border-gray-700' 
                       : 'bg-white border-gray-200'}`}>
                     <div className={`absolute top-0 right-0 w-40 h-40 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2
-                      ${isDark ? 'bg-[#4A5BCC]/10' : 'bg-[#2A3380]/5'}`} />
+                      ${isDark ? 'bg-[#2DD4BF]/10' : 'bg-[#0F766E]/5'}`} />
                     <div className="relative z-10">
                       <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5
-                        ${isDark ? 'bg-[#4A5BCC]/20' : 'bg-[#2A3380]/10'}`}>
-                        <Target className={`w-6 h-6 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                        ${isDark ? 'bg-[#2DD4BF]/20' : 'bg-[#0F766E]/10'}`}>
+                        <Target className={`w-6 h-6 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                       </div>
                       <h3 className={`text-xl font-bold mb-4 ${isDark ? 'text-white' : 'text-gray-900'}`}>
                         {t("about.mission_title")}
@@ -353,7 +353,7 @@ export default function AboutUsPage() {
                         ].map((item, i) => (
                           <li key={i} className={`flex items-start gap-3 text-sm transition-colors duration-300
                             ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
-                            <ChevronRight className={`w-4 h-4 shrink-0 mt-0.5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                            <ChevronRight className={`w-4 h-4 shrink-0 mt-0.5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -367,8 +367,8 @@ export default function AboutUsPage() {
               <AnimatedSection id="core-values" className="scroll-mt-28">
                 <div className="flex items-center gap-3 mb-6">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center
-                    ${isDark ? 'bg-[#4A5BCC]/20' : 'bg-[#2A3380]/10'}`}>
-                    <Star className={`w-5 h-5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                    ${isDark ? 'bg-[#2DD4BF]/20' : 'bg-[#0F766E]/10'}`}>
+                    <Star className={`w-5 h-5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                   </div>
                   <h2 className={`text-2xl sm:text-3xl font-extrabold tracking-tight transition-colors duration-300
                     ${isDark ? 'text-white' : 'text-gray-900'}`}>
@@ -384,8 +384,8 @@ export default function AboutUsPage() {
                         key={idx}
                         className={`group p-6 rounded-2xl border transition-all duration-300 hover:shadow-md
                           ${isDark 
-                            ? 'bg-gray-800 border-gray-700 hover:border-[#4A5BCC]/30 hover:shadow-[#4A5BCC]/20' 
-                            : 'bg-white border-gray-200 hover:border-[#2A3380]/30 hover:shadow-lg'}`}
+                            ? 'bg-gray-800 border-gray-700 hover:border-[#2DD4BF]/30 hover:shadow-[#2DD4BF]/20' 
+                            : 'bg-white border-gray-200 hover:border-[#0F766E]/30 hover:shadow-lg'}`}
                       >
                         <div className={`w-11 h-11 rounded-xl ${value.bgColor} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                           <Icon className={`w-5 h-5 ${value.color}`} />

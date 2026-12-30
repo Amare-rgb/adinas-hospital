@@ -623,8 +623,8 @@ export default function AdminDoctorsPage() {
           onClick={startCreate}
           className={`focus-ring rounded-lg text-white text-sm font-semibold px-5 py-2.5 transition-colors shadow-sm
             ${isDark 
-              ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-              : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+              ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+              : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
         >
           + Add Doctor
         </button>
@@ -756,7 +756,7 @@ export default function AdminDoctorsPage() {
                     hasError('name')
                       ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                       : isDark
-                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
+                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
                         : 'border-gray-200 focus:border-gray-400 focus:ring-1 focus:ring-gray-400'
                   }`}
                   placeholder="Dr. John Doe"
@@ -791,7 +791,7 @@ export default function AdminDoctorsPage() {
                     hasError('specialization')
                       ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                       : isDark
-                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
+                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
                         : 'border-gray-200 focus:border-gray-400 focus:ring-1 focus:ring-gray-400'
                   }`}
                   maxLength={100}
@@ -823,7 +823,7 @@ export default function AdminDoctorsPage() {
                     hasError('email')
                       ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                       : isDark
-                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
+                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
                         : 'border-gray-200 focus:border-gray-400 focus:ring-1 focus:ring-gray-400'
                   }`}
                   maxLength={255}
@@ -853,7 +853,7 @@ export default function AdminDoctorsPage() {
                     hasError('phone')
                       ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                       : isDark
-                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
+                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
                         : 'border-gray-200 focus:border-gray-400 focus:ring-1 focus:ring-gray-400'
                   }`}
                   maxLength={20}
@@ -890,7 +890,7 @@ export default function AdminDoctorsPage() {
                     hasError('experience')
                       ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                       : isDark
-                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
+                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
                         : 'border-gray-200 focus:border-gray-400 focus:ring-1 focus:ring-gray-400'
                   }`}
                   placeholder="10"
@@ -926,8 +926,8 @@ export default function AdminDoctorsPage() {
                               console.log(`Day ${index} (${day}) toggled:`, isChecked);
                               handleScheduleToggle(index, isChecked);
                             }}
-                            className={`rounded border-gray-300 focus:ring-[#2A3380] dark:focus:ring-[#4A5BCC] cursor-pointer
-                              ${isDark ? 'bg-gray-700 border-gray-600 text-[#4A5BCC]' : ''}`}
+                            className={`rounded border-gray-300 focus:ring-[#0F766E] dark:focus:ring-[#2DD4BF] cursor-pointer
+                              ${isDark ? 'bg-gray-700 border-gray-600 text-[#2DD4BF]' : ''}`}
                           />
                           <span className="truncate text-[10px]">{day.slice(0, 3)}</span>
                         </label>
@@ -941,8 +941,8 @@ export default function AdminDoctorsPage() {
                           className={`w-full rounded border px-1.5 py-0.5 text-[10px] transition-colors outline-none ${
                             form.scheduleSlots[index]?.isAvailable 
                               ? isDark
-                                ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
-                                : 'border-gray-300 bg-white focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'
+                                ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
+                                : 'border-gray-300 bg-white focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'
                               : isDark
                                 ? 'border-gray-700 bg-gray-800 text-gray-500 cursor-not-allowed'
                                 : 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed'
@@ -957,8 +957,8 @@ export default function AdminDoctorsPage() {
                           className={`w-full rounded border px-1.5 py-0.5 text-[10px] transition-colors outline-none ${
                             form.scheduleSlots[index]?.isAvailable 
                               ? isDark
-                                ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
-                                : 'border-gray-300 bg-white focus:border-[#2A3380] focus:ring-1 focus:ring-[#2A3380]'
+                                ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
+                                : 'border-gray-300 bg-white focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]'
                               : isDark
                                 ? 'border-gray-700 bg-gray-800 text-gray-500 cursor-not-allowed'
                                 : 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed'
@@ -995,7 +995,7 @@ export default function AdminDoctorsPage() {
                     hasError('bio')
                       ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                       : isDark
-                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#4A5BCC] focus:ring-1 focus:ring-[#4A5BCC]'
+                        ? 'border-gray-600 bg-gray-700 text-white focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]'
                         : 'border-gray-200 focus:border-gray-400 focus:ring-1 focus:ring-gray-400'
                   }`}
                   placeholder="Brief bio..."
@@ -1018,8 +1018,8 @@ export default function AdminDoctorsPage() {
                   disabled={saving || uploadingImage}
                   className={`flex-1 rounded-lg text-white text-sm font-medium px-4 py-2 transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-50
                     ${isDark 
-                      ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                      : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+                      ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                      : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
                 >
                   {saving || uploadingImage ? (
                     <>
@@ -1057,7 +1057,7 @@ export default function AdminDoctorsPage() {
       {/* Loading State - With dark mode support */}
       {loading ? (
         <div className="flex items-center justify-center p-12">
-          <span className={`${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} animate-spin text-2xl`}>⟳</span>
+          <span className={`${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} animate-spin text-2xl`}>⟳</span>
         </div>
       ) : doctors.length === 0 ? (
         <div className={`border rounded-xl p-12 text-center transition-colors duration-300
@@ -1074,8 +1074,8 @@ export default function AdminDoctorsPage() {
             onClick={startCreate}
             className={`focus-ring rounded-lg text-white text-sm font-semibold px-5 py-2.5 transition-colors
               ${isDark 
-                ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+                ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
           >
             + Add Doctor
           </button>
@@ -1086,12 +1086,12 @@ export default function AdminDoctorsPage() {
           {doctors.map((doc) => (
             <div key={doc.id} className={`rounded-xl border overflow-hidden shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-300 flex flex-col
               ${isDark 
-                ? 'bg-gray-800 border-gray-700 hover:border-[#4A5BCC]/30 hover:shadow-[#4A5BCC]/20' 
-                : 'bg-white border-gray-200 hover:border-[#2A3380]/30 hover:shadow-lg'}`}>
+                ? 'bg-gray-800 border-gray-700 hover:border-[#2DD4BF]/30 hover:shadow-[#2DD4BF]/20' 
+                : 'bg-white border-gray-200 hover:border-[#0F766E]/30 hover:shadow-lg'}`}>
               <div className={`relative flex-shrink-0 p-4 flex items-center justify-center
                 ${isDark 
-                  ? 'bg-[#4A5BCC]/10' 
-                  : 'bg-gradient-to-br from-[#2A3380]/10 to-gray-100'}`}>
+                  ? 'bg-[#2DD4BF]/10' 
+                  : 'bg-gradient-to-br from-[#0F766E]/10 to-gray-100'}`}>
                 <div className={`w-32 h-32 rounded-full overflow-hidden border-4 shadow-md
                   ${isDark ? 'border-gray-700' : 'border-white'}`}>
                   {doc.photoUrl ? (
@@ -1124,7 +1124,7 @@ export default function AdminDoctorsPage() {
                 <h3 className={`font-semibold text-lg text-center ${isDark ? 'text-white' : 'text-gray-900'}`}>
                   {doc.name || 'Unknown'}
                 </h3>
-                <p className={`text-sm font-medium text-center ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`}>
+                <p className={`text-sm font-medium text-center ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`}>
                   {doc.specialization || doc.title || 'General'}
                 </p>
                 
@@ -1155,8 +1155,8 @@ export default function AdminDoctorsPage() {
                     onClick={() => startEdit(doc)} 
                     className={`flex-1 text-sm font-medium px-3 py-1.5 rounded-lg transition-colors flex items-center justify-center gap-1
                       ${isDark 
-                        ? 'text-[#4A5BCC] hover:text-[#5B6BD8] hover:bg-[#4A5BCC]/10' 
-                        : 'text-[#2A3380] hover:text-[#1E3A8A] hover:bg-[#2A3380]/10'}`}
+                        ? 'text-[#2DD4BF] hover:text-[#5EEAD4] hover:bg-[#2DD4BF]/10' 
+                        : 'text-[#0F766E] hover:text-[#115E59] hover:bg-[#0F766E]/10'}`}
                   >
                     ✏️ Edit
                   </button>

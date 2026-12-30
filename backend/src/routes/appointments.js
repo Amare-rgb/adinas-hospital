@@ -106,19 +106,21 @@ async function isTimeSlotAvailable(date, time, doctorId, excludeAppointmentId = 
 // ============================================================
 // GET all appointments
 // ============================================================
-router.get('/', auth, authorize('ADMIN', 'DOCTOR', 'PATIENT'), async (req, res) => {
+router.get('/', auth, authorize('ADMIN', 'DOCTOR', 'PATIENT', 'USER'), async (req, res) => {
   try {
     const { status, startDate, endDate, location, doctorId, patientId } = req.query;
     
     const where = {};
     
-    if (req.user.role === 'PATIENT') {
+    if (req.user.role === 'PATIENT' || req.user.role === 'USER') {
       const patient = await prisma.patient.findUnique({
         where: { userId: req.user.id },
         select: { id: true }
       });
       if (patient) {
         where.patientId = patient.id;
+      } else if (req.user.role === 'USER') {
+        where.userId = req.user.id;
       } else {
         return res.json({
           success: true,
@@ -231,7 +233,7 @@ router.get('/', auth, authorize('ADMIN', 'DOCTOR', 'PATIENT'), async (req, res) 
 // ============================================================
 // GET single appointment
 // ============================================================
-router.get('/:id', auth, authorize('ADMIN', 'DOCTOR', 'PATIENT'), async (req, res) => {
+router.get('/:id', auth, authorize('ADMIN', 'DOCTOR', 'PATIENT', 'USER'), async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -298,12 +300,14 @@ router.get('/:id', auth, authorize('ADMIN', 'DOCTOR', 'PATIENT'), async (req, re
       });
     }
 
-    if (req.user.role === 'PATIENT') {
+    if (req.user.role === 'PATIENT' || req.user.role === 'USER') {
       const patient = await prisma.patient.findUnique({
         where: { userId: req.user.id },
         select: { id: true }
       });
-      if (!patient || appointment.patientId !== patient.id) {
+      const ownsByPatient = patient && appointment.patientId === patient.id;
+      const ownsByUser = appointment.userId === req.user.id;
+      if (!ownsByPatient && !ownsByUser) {
         return res.status(403).json({
           success: false,
           error: 'You do not have permission to view this appointment',
@@ -340,7 +344,7 @@ router.get('/:id', auth, authorize('ADMIN', 'DOCTOR', 'PATIENT'), async (req, re
 // ============================================================
 // CREATE appointment - FIXED
 // ============================================================
-router.post('/', auth, authorize('ADMIN', 'DOCTOR', 'PATIENT'), [
+router.post('/', auth, authorize('ADMIN', 'DOCTOR', 'PATIENT', 'USER'), [
   body('patientId').optional().isString().withMessage('Invalid patient ID'),
   body('doctorId').optional().isString().withMessage('Invalid doctor ID'),
   body('date').matches(/^\d{4}-\d{2}-\d{2}$/).withMessage('Valid date is required (YYYY-MM-DD)')
@@ -997,7 +1001,7 @@ router.delete('/:id', auth, authorize('ADMIN'), async (req, res) => {
 // ============================================================
 // CANCEL appointment
 // ============================================================
-router.post('/:id/cancel', auth, authorize('PATIENT'), async (req, res) => {
+router.post('/:id/cancel', auth, authorize('PATIENT', 'USER'), async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -1022,7 +1026,10 @@ router.post('/:id/cancel', auth, authorize('PATIENT'), async (req, res) => {
       select: { id: true }
     });
 
-    if (!patient || appointment.patientId !== patient.id) {
+    const ownsByPatient = patient && appointment.patientId === patient.id;
+    const ownsByUser = appointment.userId === req.user.id;
+
+    if (!ownsByPatient && !ownsByUser) {
       return res.status(403).json({
         success: false,
         error: 'You do not have permission to cancel this appointment',

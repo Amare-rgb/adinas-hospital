@@ -115,7 +115,7 @@ export default function ProfilePage() {
         ${isDark ? 'bg-gray-900' : 'bg-white'}`}>
         <div className="text-center">
           <div className={`animate-spin rounded-full h-10 w-10 border-b-2 mx-auto
-            ${isDark ? 'border-[#4A5BCC]' : 'border-teal-600'}`}></div>
+            ${isDark ? 'border-[#2DD4BF]' : 'border-teal-600'}`}></div>
           <p className={`mt-3 text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
             {language === 'am' ? 'በመጫን ላይ...' : 'Loading...'}
           </p>
@@ -132,7 +132,7 @@ export default function ProfilePage() {
         <Link 
           href="/" 
           className={`inline-flex items-center gap-1.5 text-sm transition-colors mb-4
-            ${isDark ? 'text-gray-400 hover:text-[#4A5BCC]' : 'text-gray-600 hover:text-teal-600'}`}
+            ${isDark ? 'text-gray-400 hover:text-[#2DD4BF]' : 'text-gray-600 hover:text-teal-600'}`}
         >
           <ArrowLeft className="h-4 w-4" />
           <span>{language === 'am' ? 'ተመለስ' : 'Back'}</span>
@@ -141,7 +141,7 @@ export default function ProfilePage() {
         {/* Profile Card - With dark mode support */}
         <div className={`rounded-xl border overflow-hidden shadow-sm transition-colors duration-300
           ${isDark 
-            ? 'bg-gray-800 border-gray-700 shadow-[#4A5BCC]/10' 
+            ? 'bg-gray-800 border-gray-700 shadow-[#2DD4BF]/10' 
             : 'bg-white border-gray-200 shadow-sm'}`}>
           
           {/* Header - With dark mode support */}
@@ -152,8 +152,8 @@ export default function ProfilePage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className={`h-12 w-12 rounded-full flex items-center justify-center
-                  ${isDark ? 'bg-[#4A5BCC]/20' : 'bg-teal-50'}`}>
-                  <User className={`h-6 w-6 ${isDark ? 'text-[#4A5BCC]' : 'text-teal-600'}`} />
+                  ${isDark ? 'bg-[#2DD4BF]/20' : 'bg-teal-50'}`}>
+                  <User className={`h-6 w-6 ${isDark ? 'text-[#2DD4BF]' : 'text-teal-600'}`} />
                 </div>
                 <div>
                   <h1 className={`text-base font-semibold ${isDark ? 'text-white' : 'text-gray-800'}`}>
@@ -173,7 +173,7 @@ export default function ProfilePage() {
                 onClick={() => setIsEditing(!isEditing)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors text-sm font-medium
                   ${isDark 
-                    ? 'bg-[#4A5BCC]/20 hover:bg-[#4A5BCC]/30 text-[#4A5BCC]' 
+                    ? 'bg-[#2DD4BF]/20 hover:bg-[#2DD4BF]/30 text-[#2DD4BF]' 
                     : 'bg-teal-50 hover:bg-teal-100 text-teal-700'}`}
               >
                 {isEditing ? (
@@ -231,7 +231,7 @@ export default function ProfilePage() {
                       onChange={handleChange}
                       className={`w-full pl-9 pr-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-colors
                         ${isDark 
-                          ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC]' 
+                          ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF]' 
                           : 'bg-white border-gray-300 text-gray-900'}`}
                       placeholder={language === 'am' ? 'ሙሉ ስምዎን ያስገቡ' : 'Enter your full name'}
                     />
@@ -274,7 +274,7 @@ export default function ProfilePage() {
                       onChange={handleChange}
                       className={`w-full pl-9 pr-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-colors
                         ${isDark 
-                          ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC]' 
+                          ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF]' 
                           : 'bg-white border-gray-300 text-gray-900'}`}
                       placeholder={language === 'am' ? 'ስልክ ቁጥርዎን ያስገቡ' : 'Enter your phone number'}
                     />
@@ -301,7 +301,7 @@ export default function ProfilePage() {
                       rows={2}
                       className={`w-full pl-9 pr-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-colors resize-none
                         ${isDark 
-                          ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC]' 
+                          ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF]' 
                           : 'bg-white border-gray-300 text-gray-900'}`}
                       placeholder={language === 'am' ? 'አድራሻዎን ያስገቡ' : 'Enter your address'}
                     />
@@ -338,7 +338,7 @@ export default function ProfilePage() {
                     disabled={saving}
                     className={`w-full flex items-center justify-center gap-2 px-4 py-2.5 text-white rounded-lg font-medium text-sm transition-all disabled:opacity-70 disabled:cursor-not-allowed
                       ${isDark 
-                        ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
+                        ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
                         : 'bg-teal-600 hover:bg-teal-700'}`}
                   >
                     {saving ? (

@@ -52,7 +52,7 @@ export default function DoctorsPage() {
             {/* Breadcrumb - With dark mode support */}
             <nav className={`flex items-center space-x-2 text-xs sm:text-sm mb-6 transition-colors duration-300
               ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-              <Link href="/" className={`transition-colors ${isDark ? 'hover:text-[#4A5BCC]' : 'hover:text-[#2A3380]'}`}>
+              <Link href="/" className={`transition-colors ${isDark ? 'hover:text-[#2DD4BF]' : 'hover:text-[#0F766E]'}`}>
                 {t("nav.home")}
               </Link>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -65,8 +65,8 @@ export default function DoctorsPage() {
             <div className="text-center max-w-3xl mx-auto">
               <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4 border transition-colors duration-300
                 ${isDark 
-                  ? 'bg-[#4A5BCC]/20 border-[#4A5BCC]/30 text-[#4A5BCC]' 
-                  : 'bg-[#2A3380]/10 border-[#2A3380]/20 text-[#2A3380]'}`}>
+                  ? 'bg-[#2DD4BF]/20 border-[#2DD4BF]/30 text-[#2DD4BF]' 
+                  : 'bg-[#0F766E]/10 border-[#0F766E]/20 text-[#0F766E]'}`}>
                 <Users className="w-4 h-4" />
                 <span>{t("doctors.hero.badge") || "Find a Doctor"}</span>
               </div>
@@ -111,8 +111,8 @@ export default function DoctorsPage() {
            ========================================================================== */}
         <section className={`border-t transition-colors duration-300 py-12 sm:py-16 px-4 sm:px-6 lg:px-8
           ${isDark 
-            ? 'bg-[#4A5BCC]/5 border-gray-700' 
-            : 'bg-[#2A3380]/5 border-gray-200'}`}>
+            ? 'bg-[#2DD4BF]/5 border-gray-700' 
+            : 'bg-[#0F766E]/5 border-gray-200'}`}>
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div className="max-w-xl">
               <h3 className={`text-2xl font-bold mb-2 transition-colors duration-300
@@ -129,8 +129,8 @@ export default function DoctorsPage() {
                 href="/appointment"
                 className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all shadow-md hover:shadow-lg active:scale-95 text-white
                   ${isDark 
-                    ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                    : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+                    ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                    : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
               >
                 <Calendar className="w-4 h-4" />
                 <span>{t("cta.book_appointment") || "Book Appointment"}</span>

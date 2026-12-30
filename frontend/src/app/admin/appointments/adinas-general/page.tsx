@@ -452,8 +452,8 @@ export default function AdinasGeneralAppointmentsPage() {
             <div className="flex flex-col items-center gap-3">
               <div className={`w-8 h-8 border-4 rounded-full animate-spin
                 ${isDark 
-                  ? 'border-gray-600 border-t-[#4A5BCC]' 
-                  : 'border-gray-300 border-t-[#2A3380]'}`}></div>
+                  ? 'border-gray-600 border-t-[#2DD4BF]' 
+                  : 'border-gray-300 border-t-[#0F766E]'}`}></div>
               <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
                 Loading appointments...
               </p>

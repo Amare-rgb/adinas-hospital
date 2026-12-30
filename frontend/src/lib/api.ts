@@ -401,7 +401,24 @@ export const api = {
 
   // Cancel appointment (user)
   cancelAppointment: (id: string, auth: boolean = true) =>
-    api.delete(`/appointments/${id}/cancel`, auth),
+    api.post(`/appointments/${id}/cancel`, {}, auth),
+
+  // ============ PATIENT PORTAL METHODS ============
+
+  getPatientProfile: (auth: boolean = true) =>
+    api.get('/patients/me', auth),
+
+  getPatientRecords: (auth: boolean = true) =>
+    api.get('/patients/me/records', auth),
+
+  getPatientPrescriptions: (auth: boolean = true) =>
+    api.get('/patients/me/prescriptions', auth),
+
+  getPatientMessages: (auth: boolean = true) =>
+    api.get('/patients/me/messages', auth),
+
+  sendPatientMessage: (data: { subject?: string; content: string; recipientId?: string }, auth: boolean = true) =>
+    api.post('/patients/me/messages', data, auth),
 
   // ============ DEPARTMENT METHODS ============
   

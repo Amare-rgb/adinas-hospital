@@ -446,7 +446,7 @@ export default function HospitalBookingPage() {
                   onClick={() => router.push('/')}
                   className={`px-4 py-2 text-white font-semibold text-xs rounded-xl transition-all shadow-md
                     ${isDark 
-                      ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
+                      ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
                       : 'bg-blue-900 hover:bg-blue-800'}`}
                 >
                   {t('homeBtn')}
@@ -479,7 +479,7 @@ export default function HospitalBookingPage() {
               ? 'bg-gray-800 border-gray-700 text-gray-100' 
               : 'bg-card text-card-foreground border-border'}`}>
             <div className={`px-5 py-3.5 border-b text-white
-              ${isDark ? 'bg-[#4A5BCC] border-gray-700' : 'bg-blue-900 border-border'}`}>
+              ${isDark ? 'bg-[#2DD4BF] border-gray-700' : 'bg-blue-900 border-border'}`}>
               <h1 className="text-base font-bold text-center">
                 {t('title')}
               </h1>
@@ -491,7 +491,7 @@ export default function HospitalBookingPage() {
             <div className="p-4 sm:p-5">
               {loadingData ? (
                 <div className="flex items-center justify-center py-6">
-                  <Loader2 className={`w-6 h-6 animate-spin ${isDark ? 'text-[#4A5BCC]' : 'text-blue-900'}`} />
+                  <Loader2 className={`w-6 h-6 animate-spin ${isDark ? 'text-[#2DD4BF]' : 'text-blue-900'}`} />
                   <span className={`ml-2.5 text-xs ${isDark ? 'text-gray-400' : 'text-muted-foreground'}`}>
                     {t('loadingText')}
                   </span>
@@ -504,7 +504,7 @@ export default function HospitalBookingPage() {
                       <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors 
                         ${currentStep >= 1 
                           ? isDark 
-                            ? 'bg-[#4A5BCC] text-white shadow-sm' 
+                            ? 'bg-[#2DD4BF] text-white shadow-sm' 
                             : 'bg-blue-900 text-white shadow-sm' 
                           : isDark 
                             ? 'bg-gray-700 text-gray-500' 
@@ -516,13 +516,13 @@ export default function HospitalBookingPage() {
                       </span>
                     </div>
                     <div className={`flex-1 h-0.5 mx-3 ${isDark ? 'bg-gray-700' : 'bg-border'}`}>
-                      <div className={`h-full ${isDark ? 'bg-[#4A5BCC]' : 'bg-blue-900'} transition-all duration-300 ${currentStep === 2 ? 'w-full' : 'w-0'}`} />
+                      <div className={`h-full ${isDark ? 'bg-[#2DD4BF]' : 'bg-blue-900'} transition-all duration-300 ${currentStep === 2 ? 'w-full' : 'w-0'}`} />
                     </div>
                     <div className="flex items-center gap-2">
                       <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors 
                         ${currentStep >= 2 
                           ? isDark 
-                            ? 'bg-[#4A5BCC] text-white shadow-sm' 
+                            ? 'bg-[#2DD4BF] text-white shadow-sm' 
                             : 'bg-blue-900 text-white shadow-sm' 
                           : isDark 
                             ? 'bg-gray-700 text-gray-500' 
@@ -540,7 +540,7 @@ export default function HospitalBookingPage() {
                     <div className="space-y-3 pt-1">
                       <div className={`border-b pb-1.5 ${isDark ? 'border-gray-700' : 'border-border'}`}>
                         <h3 className={`text-xs font-bold flex items-center gap-1.5 ${isDark ? 'text-white' : 'text-foreground'}`}>
-                          <UserCircle className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-blue-900'}`} />
+                          <UserCircle className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-blue-900'}`} />
                           {t('personalTitle')}
                         </h3>
                         <p className={`text-[11px] mt-0.5 ${isDark ? 'text-gray-400' : 'text-muted-foreground'}`}>
@@ -560,7 +560,7 @@ export default function HospitalBookingPage() {
                             dir="ltr"
                             className={`w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-blue-900 focus:border-blue-900 transition outline-none
                               ${isDark 
-                                ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC] focus:border-[#4A5BCC]' 
+                                ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF] focus:border-[#2DD4BF]' 
                                 : 'bg-background border-border text-foreground'}`}
                           />
                           {errors.patientName && (
@@ -579,7 +579,7 @@ export default function HospitalBookingPage() {
                             dir="ltr"
                             className={`w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-blue-900 focus:border-blue-900 transition outline-none
                               ${isDark 
-                                ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC] focus:border-[#4A5BCC]' 
+                                ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF] focus:border-[#2DD4BF]' 
                                 : 'bg-background border-border text-foreground'}`}
                           />
                           {errors.patientPhone && (
@@ -598,7 +598,7 @@ export default function HospitalBookingPage() {
                             dir="ltr"
                             className={`w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-blue-900 focus:border-blue-900 transition outline-none
                               ${isDark 
-                                ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC] focus:border-[#4A5BCC]' 
+                                ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF] focus:border-[#2DD4BF]' 
                                 : 'bg-background border-border text-foreground'}`}
                           />
                           {errors.patientEmail && (
@@ -620,7 +620,7 @@ export default function HospitalBookingPage() {
                               dir="ltr"
                               className={`w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-blue-900 focus:border-blue-900 transition outline-none
                                 ${isDark 
-                                  ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC] focus:border-[#4A5BCC]' 
+                                  ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF] focus:border-[#2DD4BF]' 
                                   : 'bg-background border-border text-foreground'}`}
                             />
                           </div>
@@ -649,7 +649,7 @@ export default function HospitalBookingPage() {
                           onClick={nextStep}
                           className={`w-full flex items-center justify-center gap-1.5 px-4 py-2.5 text-white font-semibold rounded-xl transition-all text-xs shadow-md mt-3
                             ${isDark 
-                              ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
+                              ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
                               : 'bg-blue-900 hover:bg-blue-800'}`}
                         >
                           {t('next')}
@@ -664,7 +664,7 @@ export default function HospitalBookingPage() {
                     <div className="space-y-3 pt-1">
                       <div className={`border-b pb-1.5 ${isDark ? 'border-gray-700' : 'border-border'}`}>
                         <h3 className={`text-xs font-bold flex items-center gap-1.5 ${isDark ? 'text-white' : 'text-foreground'}`}>
-                          <Users className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-blue-900'}`} />
+                          <Users className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-blue-900'}`} />
                           {t('visitTitle')}
                         </h3>
                         <p className={`text-[11px] mt-0.5 ${isDark ? 'text-gray-400' : 'text-muted-foreground'}`}>
@@ -730,7 +730,7 @@ export default function HospitalBookingPage() {
                             onClick={() => setValue('visitType', 'HOSPITAL')}
                             className={`py-2 px-3 text-xs font-semibold rounded-xl border transition-all ${visitType === 'HOSPITAL' 
                               ? isDark 
-                                ? 'border-[#4A5BCC] bg-[#4A5BCC]/20 text-[#4A5BCC] shadow-sm' 
+                                ? 'border-[#2DD4BF] bg-[#2DD4BF]/20 text-[#2DD4BF] shadow-sm' 
                                 : 'border-blue-900 bg-blue-50 text-blue-900 shadow-sm' 
                               : isDark 
                                 ? 'border-gray-600 bg-gray-700 text-gray-400 hover:text-gray-200 hover:border-gray-500' 
@@ -743,7 +743,7 @@ export default function HospitalBookingPage() {
                             onClick={() => setValue('visitType', 'HOME')}
                             className={`py-2 px-3 text-xs font-semibold rounded-xl border transition-all ${visitType === 'HOME' 
                               ? isDark 
-                                ? 'border-[#4A5BCC] bg-[#4A5BCC]/20 text-[#4A5BCC] shadow-sm' 
+                                ? 'border-[#2DD4BF] bg-[#2DD4BF]/20 text-[#2DD4BF] shadow-sm' 
                                 : 'border-blue-900 bg-blue-50 text-blue-900 shadow-sm' 
                               : isDark 
                                 ? 'border-gray-600 bg-gray-700 text-gray-400 hover:text-gray-200 hover:border-gray-500' 
@@ -764,7 +764,7 @@ export default function HospitalBookingPage() {
                             : 'bg-muted/40 border-border'}`}>
                           <div className={`border-b pb-1 ${isDark ? 'border-gray-600' : 'border-border'}`}>
                             <h3 className={`text-xs font-bold flex items-center gap-1.5 ${isDark ? 'text-white' : 'text-foreground'}`}>
-                              <Home className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-blue-900'}`} />
+                              <Home className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-blue-900'}`} />
                               {t('homeAddressTitle')}
                             </h3>
                             <p className={`text-[10px] ${isDark ? 'text-gray-400' : 'text-muted-foreground'}`}>
@@ -783,7 +783,7 @@ export default function HospitalBookingPage() {
                                 placeholder={t('cityPlaceholder')}
                                 className={`w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-blue-900 focus:border-blue-900 transition outline-none
                                   ${isDark 
-                                    ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC] focus:border-[#4A5BCC]' 
+                                    ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF] focus:border-[#2DD4BF]' 
                                     : 'bg-background border-border text-foreground'}`}
                               />
                             </div>
@@ -797,7 +797,7 @@ export default function HospitalBookingPage() {
                                 placeholder={t('subCityPlaceholder')}
                                 className={`w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-blue-900 focus:border-blue-900 transition outline-none
                                   ${isDark 
-                                    ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC] focus:border-[#4A5BCC]' 
+                                    ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF] focus:border-[#2DD4BF]' 
                                     : 'bg-background border-border text-foreground'}`}
                               />
                             </div>
@@ -811,7 +811,7 @@ export default function HospitalBookingPage() {
                                 placeholder={t('woredaPlaceholder')}
                                 className={`w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-blue-900 focus:border-blue-900 transition outline-none
                                   ${isDark 
-                                    ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC] focus:border-[#4A5BCC]' 
+                                    ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF] focus:border-[#2DD4BF]' 
                                     : 'bg-background border-border text-foreground'}`}
                               />
                             </div>
@@ -826,7 +826,7 @@ export default function HospitalBookingPage() {
                                   placeholder={t('gpsPlaceholder')}
                                   className={`w-full px-3 py-2 text-xs border rounded-xl pr-9 transition outline-none
                                     ${isDark 
-                                      ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC] focus:border-[#4A5BCC]' 
+                                      ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF] focus:border-[#2DD4BF]' 
                                       : 'bg-background border-border text-foreground focus:ring-2 focus:ring-blue-900 focus:border-blue-900'}`}
                                   readOnly
                                 />
@@ -834,14 +834,14 @@ export default function HospitalBookingPage() {
                                   type="button"
                                   onClick={getCurrentLocation}
                                   className={`absolute right-2.5 top-1/2 -translate-y-1/2 p-1 transition-colors
-                                    ${isDark ? 'text-gray-400 hover:text-[#4A5BCC]' : 'text-muted-foreground hover:text-blue-900'}`}
+                                    ${isDark ? 'text-gray-400 hover:text-[#2DD4BF]' : 'text-muted-foreground hover:text-blue-900'}`}
                                   title={t('gpsHelp')}
                                 >
                                   <Crosshair className="w-4 h-4" />
                                 </button>
                               </div>
                               <p className={`text-[10px] mt-1 flex items-center gap-1 ${isDark ? 'text-gray-400' : 'text-muted-foreground'}`}>
-                                <Navigation className={`w-3 h-3 ${isDark ? 'text-[#4A5BCC]' : 'text-blue-900'}`} />
+                                <Navigation className={`w-3 h-3 ${isDark ? 'text-[#2DD4BF]' : 'text-blue-900'}`} />
                                 {t('gpsHelp')}
                               </p>
                             </div>
@@ -855,7 +855,7 @@ export default function HospitalBookingPage() {
                                 placeholder={t('detailedAddressPlaceholder')}
                                 className={`w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-blue-900 focus:border-blue-900 transition outline-none resize-none
                                   ${isDark 
-                                    ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC] focus:border-[#4A5BCC]' 
+                                    ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF] focus:border-[#2DD4BF]' 
                                     : 'bg-background border-border text-foreground'}`}
                               />
                             </div>
@@ -873,7 +873,7 @@ export default function HospitalBookingPage() {
                           placeholder={t('symptomsPlaceholder')}
                           className={`w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-blue-900 focus:border-blue-900 transition outline-none resize-none
                             ${isDark 
-                              ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC] focus:border-[#4A5BCC]' 
+                              ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF] focus:border-[#2DD4BF]' 
                               : 'bg-background border-border text-foreground'}`}
                         />
                       </div>
@@ -888,7 +888,7 @@ export default function HospitalBookingPage() {
                           placeholder={t('notesPlaceholder')}
                           className={`w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-blue-900 focus:border-blue-900 transition outline-none resize-none
                             ${isDark 
-                              ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#4A5BCC] focus:border-[#4A5BCC]' 
+                              ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:ring-[#2DD4BF] focus:border-[#2DD4BF]' 
                               : 'bg-background border-border text-foreground'}`}
                         />
                       </div>
@@ -910,7 +910,7 @@ export default function HospitalBookingPage() {
                           disabled={isSubmitting || loadingData}
                           className={`flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 text-white font-semibold rounded-xl transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed text-xs
                             ${isDark 
-                              ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
+                              ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
                               : 'bg-blue-900 hover:bg-blue-800'}`}
                         >
                           {isSubmitting ? (

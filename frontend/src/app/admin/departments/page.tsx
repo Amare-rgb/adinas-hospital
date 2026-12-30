@@ -137,7 +137,7 @@ export default function AdminDepartmentsPage() {
       {/* 1. MINIMIZED FORM CARD - With dark mode support */}
       <div className={`max-w-2xl w-full rounded-2xl shadow-lg border overflow-hidden transition-colors duration-300
         ${isDark 
-          ? 'bg-gray-800 border-gray-700 shadow-[#4A5BCC]/10' 
+          ? 'bg-gray-800 border-gray-700 shadow-[#2DD4BF]/10' 
           : 'bg-white border-gray-100 shadow-lg'}`}>
         <div className={`p-6 sm:p-8 border-b transition-colors duration-300
           ${isDark 
@@ -167,9 +167,9 @@ export default function AdminDepartmentsPage() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className={`w-full px-4 py-3 border rounded-xl text-sm placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-[#2A3380]/50 focus:border-[#2A3380] outline-none transition-all shadow-sm
+                  className={`w-full px-4 py-3 border rounded-xl text-sm placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-[#0F766E]/50 focus:border-[#0F766E] outline-none transition-all shadow-sm
                     ${isDark 
-                      ? 'bg-gray-900 border-gray-700 text-white focus:ring-[#4A5BCC]/50 focus:border-[#4A5BCC]' 
+                      ? 'bg-gray-900 border-gray-700 text-white focus:ring-[#2DD4BF]/50 focus:border-[#2DD4BF]' 
                       : 'bg-gray-50 border-gray-200 text-gray-900'}`}
                   placeholder="e.g., Cardiology, Pediatrics..."
                 />
@@ -183,9 +183,9 @@ export default function AdminDepartmentsPage() {
                   type="text"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className={`w-full px-4 py-3 border rounded-xl text-sm placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-[#2A3380]/50 focus:border-[#2A3380] outline-none transition-all shadow-sm
+                  className={`w-full px-4 py-3 border rounded-xl text-sm placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-[#0F766E]/50 focus:border-[#0F766E] outline-none transition-all shadow-sm
                     ${isDark 
-                      ? 'bg-gray-900 border-gray-700 text-white focus:ring-[#4A5BCC]/50 focus:border-[#4A5BCC]' 
+                      ? 'bg-gray-900 border-gray-700 text-white focus:ring-[#2DD4BF]/50 focus:border-[#2DD4BF]' 
                       : 'bg-gray-50 border-gray-200 text-gray-900'}`}
                   placeholder="e.g., Heart and vascular care"
                 />
@@ -198,8 +198,8 @@ export default function AdminDepartmentsPage() {
                 disabled={loading}
                 className={`inline-flex items-center gap-2 px-6 py-3 text-white font-semibold text-sm rounded-xl transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed
                   ${isDark 
-                    ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                    : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+                    ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                    : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
               >
                 {loading ? (
                   <>
@@ -221,7 +221,7 @@ export default function AdminDepartmentsPage() {
       {/* 2. SIMPLE CARD LIST - With dark mode support */}
       <div className={`w-full rounded-2xl shadow-lg border overflow-hidden transition-colors duration-300
         ${isDark 
-          ? 'bg-gray-800 border-gray-700 shadow-[#4A5BCC]/10' 
+          ? 'bg-gray-800 border-gray-700 shadow-[#2DD4BF]/10' 
           : 'bg-white border-gray-100 shadow-lg'}`}>
         <div className={`p-6 sm:p-8 border-b flex items-center justify-between transition-colors duration-300
           ${isDark 
@@ -249,7 +249,7 @@ export default function AdminDepartmentsPage() {
           {fetching ? (
             <div className={`flex flex-col items-center justify-center py-12 transition-colors duration-300
               ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-              <Loader2 className={`w-8 h-8 animate-spin mb-2 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+              <Loader2 className={`w-8 h-8 animate-spin mb-2 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
               <p className="text-sm">Loading departments...</p>
             </div>
           ) : departments.length === 0 ? (
@@ -274,8 +274,8 @@ export default function AdminDepartmentsPage() {
                     key={dept.id}
                     className={`group relative flex items-start gap-4 p-4 rounded-xl border transition-all duration-200 hover:shadow-md
                       ${isDark 
-                        ? 'bg-gray-800/50 border-gray-700 hover:border-[#4A5BCC]/50 hover:shadow-[#4A5BCC]/20' 
-                        : 'bg-gray-50 border-gray-100 hover:border-[#2A3380]/30 hover:shadow-lg'}`}
+                        ? 'bg-gray-800/50 border-gray-700 hover:border-[#2DD4BF]/50 hover:shadow-[#2DD4BF]/20' 
+                        : 'bg-gray-50 border-gray-100 hover:border-[#0F766E]/30 hover:shadow-lg'}`}
                   >
                     {/* Department Icon */}
                     <div className={`flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${color}`}>

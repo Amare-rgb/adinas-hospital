@@ -30,59 +30,59 @@ import { useState, useEffect } from "react";
 const getDepartmentIcon = (name: string) => {
   if (!name) return { 
     Icon: Stethoscope, 
-    color: "text-[#2A3380] dark:text-[#4A5BCC]", 
-    bgColor: "bg-[#2A3380]/10 dark:bg-[#4A5BCC]/20", 
-    borderColor: "border-[#2A3380]/30 dark:border-[#4A5BCC]/30" 
+    color: "text-[#0F766E] dark:text-[#2DD4BF]", 
+    bgColor: "bg-[#0F766E]/10 dark:bg-[#2DD4BF]/20", 
+    borderColor: "border-[#0F766E]/30 dark:border-[#2DD4BF]/30" 
   };
   
   const lower = name.toLowerCase();
   if (lower.includes('cardio') || lower.includes('heart')) 
     return { 
       Icon: Heart, 
-      color: "text-[#2A3380] dark:text-[#4A5BCC]", 
-      bgColor: "bg-[#2A3380]/10 dark:bg-[#4A5BCC]/20", 
-      borderColor: "border-[#2A3380]/30 dark:border-[#4A5BCC]/30" 
+      color: "text-[#0F766E] dark:text-[#2DD4BF]", 
+      bgColor: "bg-[#0F766E]/10 dark:bg-[#2DD4BF]/20", 
+      borderColor: "border-[#0F766E]/30 dark:border-[#2DD4BF]/30" 
     };
   if (lower.includes('pediat') || lower.includes('child') || lower.includes('paed')) 
     return { 
       Icon: Users, 
-      color: "text-[#2A3380] dark:text-[#4A5BCC]", 
-      bgColor: "bg-[#2A3380]/10 dark:bg-[#4A5BCC]/20", 
-      borderColor: "border-[#2A3380]/30 dark:border-[#4A5BCC]/30" 
+      color: "text-[#0F766E] dark:text-[#2DD4BF]", 
+      bgColor: "bg-[#0F766E]/10 dark:bg-[#2DD4BF]/20", 
+      borderColor: "border-[#0F766E]/30 dark:border-[#2DD4BF]/30" 
     };
   if (lower.includes('brain') || lower.includes('neuro')) 
     return { 
       Icon: Brain, 
-      color: "text-[#2A3380] dark:text-[#4A5BCC]", 
-      bgColor: "bg-[#2A3380]/10 dark:bg-[#4A5BCC]/20", 
-      borderColor: "border-[#2A3380]/30 dark:border-[#4A5BCC]/30" 
+      color: "text-[#0F766E] dark:text-[#2DD4BF]", 
+      bgColor: "bg-[#0F766E]/10 dark:bg-[#2DD4BF]/20", 
+      borderColor: "border-[#0F766E]/30 dark:border-[#2DD4BF]/30" 
     };
   if (lower.includes('bone') || lower.includes('ortho')) 
     return { 
       Icon: Bone, 
-      color: "text-[#2A3380] dark:text-[#4A5BCC]", 
-      bgColor: "bg-[#2A3380]/10 dark:bg-[#4A5BCC]/20", 
-      borderColor: "border-[#2A3380]/30 dark:border-[#4A5BCC]/30" 
+      color: "text-[#0F766E] dark:text-[#2DD4BF]", 
+      bgColor: "bg-[#0F766E]/10 dark:bg-[#2DD4BF]/20", 
+      borderColor: "border-[#0F766E]/30 dark:border-[#2DD4BF]/30" 
     };
   if (lower.includes('emergency') || lower.includes('trauma')) 
     return { 
       Icon: Ambulance, 
-      color: "text-[#2A3380] dark:text-[#4A5BCC]", 
-      bgColor: "bg-[#2A3380]/10 dark:bg-[#4A5BCC]/20", 
-      borderColor: "border-[#2A3380]/30 dark:border-[#4A5BCC]/30" 
+      color: "text-[#0F766E] dark:text-[#2DD4BF]", 
+      bgColor: "bg-[#0F766E]/10 dark:bg-[#2DD4BF]/20", 
+      borderColor: "border-[#0F766E]/30 dark:border-[#2DD4BF]/30" 
     };
   if (lower.includes('oncol') || lower.includes('cancer')) 
     return { 
       Icon: Shield, 
-      color: "text-[#2A3380] dark:text-[#4A5BCC]", 
-      bgColor: "bg-[#2A3380]/10 dark:bg-[#4A5BCC]/20", 
-      borderColor: "border-[#2A3380]/30 dark:border-[#4A5BCC]/30" 
+      color: "text-[#0F766E] dark:text-[#2DD4BF]", 
+      bgColor: "bg-[#0F766E]/10 dark:bg-[#2DD4BF]/20", 
+      borderColor: "border-[#0F766E]/30 dark:border-[#2DD4BF]/30" 
     };
   return { 
     Icon: Stethoscope, 
-    color: "text-[#2A3380] dark:text-[#4A5BCC]", 
-    bgColor: "bg-[#2A3380]/10 dark:bg-[#4A5BCC]/20", 
-    borderColor: "border-[#2A3380]/30 dark:border-[#4A5BCC]/30" 
+    color: "text-[#0F766E] dark:text-[#2DD4BF]", 
+    bgColor: "bg-[#0F766E]/10 dark:bg-[#2DD4BF]/20", 
+    borderColor: "border-[#0F766E]/30 dark:border-[#2DD4BF]/30" 
   };
 };
 
@@ -176,7 +176,7 @@ function DepartmentDetailContent() {
         <Header />
         <main>
           <div className="container mx-auto px-4 py-20 text-center">
-            <Loader2 className={`w-12 h-12 animate-spin ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} mx-auto mb-4`} />
+            <Loader2 className={`w-12 h-12 animate-spin ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} mx-auto mb-4`} />
             <p className={isDark ? 'text-gray-400' : 'text-foreground/70'}>{t('loading')}</p>
           </div>
         </main>
@@ -199,7 +199,7 @@ function DepartmentDetailContent() {
               <p className={isDark ? 'text-gray-400' : 'text-foreground/70'}>{t('not_found_message')}</p>
               <button
                 onClick={() => router.push("/departments")}
-                className="inline-flex items-center justify-center gap-2 bg-[#2A3380] dark:bg-[#4A5BCC] text-white px-6 py-3 rounded-lg hover:bg-[#1E3A8A] dark:hover:bg-[#5B6BD8] transition"
+                className="inline-flex items-center justify-center gap-2 bg-[#0F766E] dark:bg-[#2DD4BF] text-white px-6 py-3 rounded-lg hover:bg-[#115E59] dark:hover:bg-[#5EEAD4] transition"
               >
                 <ArrowLeft className="w-5 h-5" />
                 {t('back_to_all')}
@@ -224,18 +224,18 @@ function DepartmentDetailContent() {
         <div className={`relative border-b ${isDark ? 'border-gray-700' : 'border-border'} overflow-hidden transition-colors duration-300
           ${isDark 
             ? 'bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900' 
-            : 'bg-gradient-to-r from-[#2A3380]/5 via-white to-[#2A3380]/5'
+            : 'bg-gradient-to-r from-[#0F766E]/5 via-white to-[#0F766E]/5'
           }`}>
           <div className="absolute inset-0 opacity-5">
-            <div className={`absolute top-20 left-10 w-64 h-64 rounded-full ${isDark ? 'bg-[#4A5BCC]/20' : 'bg-[#2A3380]/30'} blur-3xl`} />
-            <div className={`absolute bottom-20 right-10 w-96 h-96 rounded-full ${isDark ? 'bg-[#38BDF8]/20' : 'bg-[#2A3380]/20'} blur-3xl`} />
+            <div className={`absolute top-20 left-10 w-64 h-64 rounded-full ${isDark ? 'bg-[#2DD4BF]/20' : 'bg-[#0F766E]/30'} blur-3xl`} />
+            <div className={`absolute bottom-20 right-10 w-96 h-96 rounded-full ${isDark ? 'bg-[#38BDF8]/20' : 'bg-[#0F766E]/20'} blur-3xl`} />
           </div>
           
           <div className="container mx-auto px-4 py-10 md:py-14 relative z-10">
             <button
               onClick={() => router.push("/departments")}
               className={`inline-flex items-center gap-2 mb-4 transition text-sm
-                ${isDark ? 'text-gray-400 hover:text-[#4A5BCC]' : 'text-foreground/60 hover:text-[#2A3380]'}`}
+                ${isDark ? 'text-gray-400 hover:text-[#2DD4BF]' : 'text-foreground/60 hover:text-[#0F766E]'}`}
             >
               <ArrowLeft className="w-4 h-4" />
               {t('back')}
@@ -266,7 +266,7 @@ function DepartmentDetailContent() {
             {/* About Section - Full Description */}
             <div className={`${isDark ? 'bg-gray-800 border-gray-700' : 'bg-card border-border'} border rounded-2xl p-6 md:p-8 mb-6`}>
               <h2 className={`text-xl md:text-2xl font-bold ${isDark ? 'text-white' : 'text-foreground'} mb-4 flex items-center gap-2`}>
-                <Award className={`w-6 h-6 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                <Award className={`w-6 h-6 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                 {t('about')} {displayName}
               </h2>
               <div className={`${isDark ? 'text-gray-300' : 'text-foreground/80'} leading-relaxed text-base space-y-3`}>
@@ -302,8 +302,8 @@ function DepartmentDetailContent() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
               <div className={`${isDark ? 'bg-gray-800 border-gray-700' : 'bg-card border-border'} border rounded-2xl p-6`}>
                 <div className="flex items-center gap-3 mb-3">
-                  <div className={`p-2 ${isDark ? 'bg-[#4A5BCC]/20' : 'bg-[#2A3380]/10'} rounded-lg`}>
-                    <CheckCircle className={`w-5 h-5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                  <div className={`p-2 ${isDark ? 'bg-[#2DD4BF]/20' : 'bg-[#0F766E]/10'} rounded-lg`}>
+                    <CheckCircle className={`w-5 h-5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                   </div>
                   <h3 className={`font-semibold ${isDark ? 'text-white' : 'text-foreground'}`}>
                     {t('services')}
@@ -311,19 +311,19 @@ function DepartmentDetailContent() {
                 </div>
                 <ul className={`space-y-2 ${isDark ? 'text-gray-300' : 'text-foreground/70'} text-sm`}>
                   <li className="flex items-center gap-2">
-                    <div className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-[#4A5BCC]' : 'bg-[#2A3380]'}`}></div>
+                    <div className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-[#2DD4BF]' : 'bg-[#0F766E]'}`}></div>
                     {t('service_1')}
                   </li>
                   <li className="flex items-center gap-2">
-                    <div className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-[#4A5BCC]' : 'bg-[#2A3380]'}`}></div>
+                    <div className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-[#2DD4BF]' : 'bg-[#0F766E]'}`}></div>
                     {t('service_2')}
                   </li>
                   <li className="flex items-center gap-2">
-                    <div className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-[#4A5BCC]' : 'bg-[#2A3380]'}`}></div>
+                    <div className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-[#2DD4BF]' : 'bg-[#0F766E]'}`}></div>
                     {t('service_3')}
                   </li>
                   <li className="flex items-center gap-2">
-                    <div className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-[#4A5BCC]' : 'bg-[#2A3380]'}`}></div>
+                    <div className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-[#2DD4BF]' : 'bg-[#0F766E]'}`}></div>
                     {t('service_4')}
                   </li>
                 </ul>
@@ -331,8 +331,8 @@ function DepartmentDetailContent() {
 
               <div className={`${isDark ? 'bg-gray-800 border-gray-700' : 'bg-card border-border'} border rounded-2xl p-6`}>
                 <div className="flex items-center gap-3 mb-3">
-                  <div className={`p-2 ${isDark ? 'bg-[#4A5BCC]/20' : 'bg-[#2A3380]/10'} rounded-lg`}>
-                    <Clock className={`w-5 h-5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                  <div className={`p-2 ${isDark ? 'bg-[#2DD4BF]/20' : 'bg-[#0F766E]/10'} rounded-lg`}>
+                    <Clock className={`w-5 h-5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                   </div>
                   <h3 className={`font-semibold ${isDark ? 'text-white' : 'text-foreground'}`}>
                     {t('hours')}
@@ -349,10 +349,10 @@ function DepartmentDetailContent() {
                   </li>
                   <li className="flex items-center justify-between">
                     <span>{t('sunday')}</span>
-                    <span className={`font-medium ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`}>{t('closed')}</span>
+                    <span className={`font-medium ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`}>{t('closed')}</span>
                   </li>
                   <li className={`flex items-center justify-between pt-2 ${isDark ? 'border-gray-700' : 'border-border'} border-t`}>
-                    <span className={`font-medium ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`}>{t('emergency')}</span>
+                    <span className={`font-medium ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`}>{t('emergency')}</span>
                     <span className="font-medium text-red-500">24/7</span>
                   </li>
                 </ul>
@@ -362,21 +362,21 @@ function DepartmentDetailContent() {
             {/* Contact & Location - With dark mode support */}
             <div className={`${isDark ? 'bg-gray-800 border-gray-700' : 'bg-card border-border'} border rounded-2xl p-6 md:p-8`}>
               <h3 className={`font-semibold ${isDark ? 'text-white' : 'text-foreground'} mb-4 flex items-center gap-2`}>
-                <MapPin className={`w-5 h-5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                <MapPin className={`w-5 h-5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                 {t('contact_location')}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-3">
                   <div className={`flex items-center gap-3 ${isDark ? 'text-gray-300' : 'text-foreground/70'} text-sm`}>
-                    <Phone className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                    <Phone className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                     <span>+251 98 320 1998</span>
                   </div>
                   <div className={`flex items-center gap-3 ${isDark ? 'text-gray-300' : 'text-foreground/70'} text-sm`}>
-                    <Mail className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                    <Mail className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                     <span>info@afilas.com</span>
                   </div>
                   <div className={`flex items-center gap-3 ${isDark ? 'text-gray-300' : 'text-foreground/70'} text-sm`}>
-                    <MapPin className={`w-4 h-4 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+                    <MapPin className={`w-4 h-4 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
                     <span>{t('location')}</span>
                   </div>
                 </div>
@@ -385,8 +385,8 @@ function DepartmentDetailContent() {
                     onClick={() => router.push("/appointments/hospital")}
                     className={`flex-1 px-4 py-3 rounded-lg transition flex items-center justify-center gap-2 shadow-md hover:shadow-lg
                       ${isDark 
-                        ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8] text-white' 
-                        : 'bg-[#2A3380] hover:bg-[#1E3A8A] text-white'
+                        ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4] text-white' 
+                        : 'bg-[#0F766E] hover:bg-[#115E59] text-white'
                       }`}
                   >
                     <Calendar className="w-4 h-4" />
@@ -412,7 +412,7 @@ function DepartmentDetailFallback() {
       <Header />
       <main>
         <div className="container mx-auto px-4 py-20 text-center">
-          <Loader2 className={`w-12 h-12 animate-spin ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} mx-auto mb-4`} />
+          <Loader2 className={`w-12 h-12 animate-spin ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} mx-auto mb-4`} />
           <p className={isDark ? 'text-gray-400' : 'text-foreground/70'}>Loading department...</p>
         </div>
       </main>

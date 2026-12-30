@@ -36,6 +36,7 @@ const uploadRoutes = require('./routes/upload');
 const userRoutes = require('./routes/users');
 const paymentRoutes = require('./routes/paymentRoutes');
 const departmentRoutes = require('./routes/departments');
+const patientRoutes = require('./routes/patients');
 // 🔥 ADDED: Settings routes
 const settingsRoutes = require('./routes/settings');
 
@@ -380,6 +381,7 @@ app.get('/', (req, res) => {
       payment: '/api/payment',
       notifications: '/api/notifications',
       departments: '/api/departments',
+      patients: '/api/patients',
       settings: '/api/settings',
     }
   });
@@ -420,6 +422,9 @@ try {
 
   app.use('/api/departments', departmentRoutes);
   console.log('✅ Department routes registered at /api/departments');
+
+  app.use('/api/patients', patientRoutes);
+  console.log('✅ Patient routes registered at /api/patients');
 
   // 🔥 ADDED: Settings routes
   app.use('/api/settings', settingsRoutes);

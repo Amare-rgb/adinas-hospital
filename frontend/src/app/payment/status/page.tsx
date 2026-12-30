@@ -89,7 +89,7 @@ function PaymentStatusContent() {
       <div className={`min-h-screen flex items-center justify-center transition-colors duration-300
         ${isDark ? 'bg-gray-900' : 'bg-gray-50'}`}>
         <div className="text-center">
-          <Loader2 className={`h-16 w-16 animate-spin mx-auto mb-4 ${isDark ? 'text-[#4A5BCC]' : 'text-blue-600'}`} />
+          <Loader2 className={`h-16 w-16 animate-spin mx-auto mb-4 ${isDark ? 'text-[#2DD4BF]' : 'text-blue-600'}`} />
           <h2 className={`text-2xl font-semibold ${isDark ? 'text-white' : 'text-gray-700'}`}>
             {t('payment.verifying') || 'Verifying Payment...'}
           </h2>
@@ -108,7 +108,7 @@ function PaymentStatusContent() {
         ${isDark ? 'bg-gray-900' : 'bg-gray-50'}`}>
         <div className={`max-w-md w-full rounded-lg shadow-lg p-8 text-center transition-colors duration-300
           ${isDark 
-            ? 'bg-gray-800 border border-gray-700 shadow-[#4A5BCC]/10' 
+            ? 'bg-gray-800 border border-gray-700 shadow-[#2DD4BF]/10' 
             : 'bg-white shadow-lg'}`}>
           <div className="flex justify-center mb-4">
             <CheckCircle className="h-20 w-20 text-green-500 dark:text-green-400" />
@@ -160,7 +160,7 @@ function PaymentStatusContent() {
               href="/"
               className={`inline-flex items-center justify-center px-6 py-3 rounded-lg transition-colors text-white
                 ${isDark 
-                  ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
+                  ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
                   : 'bg-blue-600 hover:bg-blue-700'}`}
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
@@ -170,7 +170,7 @@ function PaymentStatusContent() {
               href="/appointments"
               className={`inline-flex items-center justify-center px-6 py-3 border rounded-lg transition-colors
                 ${isDark 
-                  ? 'border-[#4A5BCC] text-[#4A5BCC] hover:bg-[#4A5BCC]/10' 
+                  ? 'border-[#2DD4BF] text-[#2DD4BF] hover:bg-[#2DD4BF]/10' 
                   : 'border-blue-600 text-blue-600 hover:bg-blue-50'}`}
             >
               {t('payment.viewAppointments') || 'View My Appointments'}
@@ -187,7 +187,7 @@ function PaymentStatusContent() {
       ${isDark ? 'bg-gray-900' : 'bg-gray-50'}`}>
       <div className={`max-w-md w-full rounded-lg shadow-lg p-8 text-center transition-colors duration-300
         ${isDark 
-          ? 'bg-gray-800 border border-gray-700 shadow-[#4A5BCC]/10' 
+          ? 'bg-gray-800 border border-gray-700 shadow-[#2DD4BF]/10' 
           : 'bg-white shadow-lg'}`}>
         <div className="flex justify-center mb-4">
           <XCircle className="h-20 w-20 text-red-500 dark:text-red-400" />
@@ -218,7 +218,7 @@ function PaymentStatusContent() {
             href="/"
             className={`inline-flex items-center justify-center px-6 py-3 rounded-lg transition-colors text-white
               ${isDark 
-                ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
+                ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
                 : 'bg-blue-600 hover:bg-blue-700'}`}
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
@@ -250,7 +250,7 @@ export default function PaymentStatusPage() {
       <div className={`min-h-screen flex items-center justify-center transition-colors duration-300
         ${isDark ? 'bg-gray-900' : 'bg-gray-50'}`}>
         <div className="text-center">
-          <Loader2 className={`h-16 w-16 animate-spin mx-auto mb-4 ${isDark ? 'text-[#4A5BCC]' : 'text-blue-600'}`} />
+          <Loader2 className={`h-16 w-16 animate-spin mx-auto mb-4 ${isDark ? 'text-[#2DD4BF]' : 'text-blue-600'}`} />
           <h2 className={`text-2xl font-semibold ${isDark ? 'text-white' : 'text-gray-700'}`}>
             {language === 'am' ? 'በመጫን ላይ...' : 'Loading...'}
           </h2>

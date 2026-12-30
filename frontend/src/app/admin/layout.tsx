@@ -6,7 +6,6 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, useRef } from 'react';
 import { getToken, getStoredAdmin, clearSession } from '@/lib/auth';
 import { Admin } from '@/lib/types';
-import { useTheme } from '@/contexts/ThemeProvider'; // ✅ Added theme import
 import { 
   LogOut,
   ArrowLeft,
@@ -20,32 +19,62 @@ import {
   Shield,
   ChevronDown,
   Loader2,
-  Hospital,
-  Users
+  Users,
+  LayoutDashboard,
+  CalendarDays,
+  Stethoscope,
+  Building2,
+  Briefcase,
+  Newspaper,
+  Settings,
+  MessageCircle,
+  Languages
 } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageProvider';
 
-// Define navigation item type
+// Navigation for Adinas General Hospital with correct paths
 interface NavItem {
   href: string;
   label: string;
-  icon?: React.ReactNode;
+  icon: React.ReactNode;
 }
 
-// Navigation for Adinas General Hospital with correct paths
-const NAV: NavItem[] = [
-  { href: '/admin/dashboard', label: 'Dashboard' },
-  { href: '/admin/appointments/adinas-general', label: 'Appointments' },
-  { href: '/admin/doctors/adinas-general', label: 'Doctors' },
-  { href: '/admin/user/adinas-general', label: 'Users' },
-  { href: '/admin/departments', label: 'Departments' },
-  { href: '/admin/services/adinas-general', label: 'Services' },
-  { href: '/admin/blog/adinas-general', label: 'Blog' },
-  { href: '/admin/settings', label: 'Settings' },
+interface NavGroup {
+  label: string;
+  items: NavItem[];
+}
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    label: 'Dashboard',
+    items: [
+      { href: '/admin/dashboard', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
+    ],
+  },
+  {
+    label: 'Apps',
+    items: [
+      { href: '/admin/appointments/adinas-general', label: 'Appointments', icon: <CalendarDays size={18} /> },
+      { href: '/admin/doctors/adinas-general', label: 'Doctors', icon: <Stethoscope size={18} /> },
+      { href: '/admin/user/adinas-general', label: 'Users', icon: <Users size={18} /> },
+      { href: '/admin/departments', label: 'Departments', icon: <Building2 size={18} /> },
+      { href: '/admin/services/adinas-general', label: 'Services', icon: <Briefcase size={18} /> },
+      { href: '/admin/blog/adinas-general', label: 'Blog', icon: <Newspaper size={18} /> },
+    ],
+  },
+  {
+    label: 'Pages',
+    items: [
+      { href: '/admin/profile', label: 'Profile', icon: <UserCircle size={18} /> },
+      { href: '/admin/settings', label: 'Settings', icon: <Settings size={18} /> },
+    ],
+  },
 ];
 
+const NAV: NavItem[] = NAV_GROUPS.flatMap((group) => group.items);
+
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const { theme } = useTheme(); // ✅ Get current theme
-  const isDark = theme === 'dark'; // ✅ Check if dark mode
+  const { language, setLanguage } = useLanguage();
   
   const pathname = usePathname();
   const router = useRouter();
@@ -305,15 +334,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex transition-colors duration-300">
+    <div className="min-h-screen bg-[#f8fafc] flex transition-colors duration-300">
       {/* Sidebar - With dark mode support */}
       <aside 
         className={`${
           sidebarOpen ? 'w-64' : 'w-20'
-        } bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col shrink-0 transition-all duration-300 shadow-lg fixed h-screen z-50`}
+        } bg-[#0e7490] border-r border-[#0e7490] flex flex-col shrink-0 transition-all duration-300 shadow-lg fixed h-screen z-50`}
       >
         {/* Logo Section - With dark mode support */}
-        <div className={`px-4 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center ${
+        <div className={`px-4 py-4 border-b border-white/20 flex items-center ${
           sidebarOpen ? 'justify-between' : 'justify-center'
         }`}>
           <Link href="/admin/dashboard" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
@@ -327,13 +356,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               />
             </div>
             {sidebarOpen && (
-              <span className="text-lg font-bold text-[#2A3380] dark:text-white">Adinas Admin</span>
+              <span className="text-lg font-bold text-white">Adinas Admin</span>
             )}
           </Link>
           {sidebarOpen && (
             <button
               onClick={() => setSidebarOpen(false)}
-              className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
+              className="p-1.5 rounded-lg hover:bg-white/10 transition-colors text-white/70 hover:text-white"
               aria-label="Collapse sidebar"
             >
               <ChevronLeft size={20} />
@@ -342,7 +371,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           {!sidebarOpen && (
             <button
               onClick={() => setSidebarOpen(true)}
-              className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
+              className="p-1.5 rounded-lg hover:bg-white/10 transition-colors text-white/70 hover:text-white"
               aria-label="Expand sidebar"
             >
               <ChevronRight size={20} />
@@ -350,54 +379,52 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           )}
         </div>
 
-        {/* Navigation - NO ICONS - With dark mode support */}
-        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          {NAV.map((item) => {
-            const isActive = isNavActive(item.href);
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`
-                  flex items-center w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 group relative
-                  ${isActive
-                    ? 'bg-[#2A3380] dark:bg-[#4A5BCC] text-white shadow-md hover:bg-[#1E3A8A] dark:hover:bg-[#5B6BD8]'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white'
-                  }
-                  ${!sidebarOpen && 'justify-center'}
-                `}
-                title={!sidebarOpen ? item.label : undefined}
-              >
-                {sidebarOpen ? (
-                  <span className="flex-1 text-left">{item.label}</span>
-                ) : (
-                  <span className="text-xs font-bold">{item.label.charAt(0)}</span>
-                )}
-                {isActive && sidebarOpen && (
-                  <span className="ml-auto w-1.5 h-6 rounded-full bg-white/50 dark:bg-white/30" />
-                )}
-                {isActive && !sidebarOpen && (
-                  <span className="absolute right-0 w-1 h-8 bg-[#2A3380] dark:bg-[#4A5BCC] rounded-full" />
-                )}
-              </Link>
-            );
-          })}
+        {/* Navigation */}
+        <nav className="flex-1 px-3 py-4 overflow-y-auto">
+          {NAV_GROUPS.map((group) => (
+            <div key={group.label} className="mb-4">
+              {sidebarOpen && (
+                <p className="px-3 mb-1 text-[10px] font-bold uppercase tracking-widest text-white/50">
+                  {group.label}
+                </p>
+              )}
+              <div className="space-y-1">
+                {group.items.map((item) => {
+                  const isActive = isNavActive(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`flex items-center w-full px-3 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
+                        isActive
+                          ? 'bg-white text-[#0e7490] shadow-md'
+                          : 'text-white/85 hover:bg-white/10 hover:text-white'
+                      } ${!sidebarOpen && 'justify-center'}`}
+                      title={!sidebarOpen ? item.label : undefined}
+                    >
+                      <span className="shrink-0">{item.icon}</span>
+                      {sidebarOpen && <span className="ml-3 flex-1 text-left">{item.label}</span>}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
 
         {/* Bottom Section - With dark mode support */}
-        <div className="px-3 py-4 border-t border-gray-200 dark:border-gray-700 space-y-1">
+        <div className="px-3 py-4 border-t border-white/20 space-y-1">
           {admin && (
-            <div className={`flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+            <div className={`flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 transition-colors ${
               !sidebarOpen && 'justify-center'
             }`}>
-              <div className="w-8 h-8 rounded-full bg-[#2A3380] dark:bg-[#4A5BCC] text-white flex items-center justify-center font-semibold shrink-0">
+              <div className="w-8 h-8 rounded-full bg-white text-[#0e7490] flex items-center justify-center font-semibold shrink-0">
                 {getUserInitials()}
               </div>
               {sidebarOpen && (
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-gray-700 dark:text-gray-300 truncate">{getDisplayName()}</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{admin.email}</p>
+                  <p className="text-sm font-medium text-white truncate">{getDisplayName()}</p>
+                  <p className="text-xs text-white/60 truncate">{admin.email}</p>
                 </div>
               )}
             </div>
@@ -407,7 +434,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             onClick={handleLogout}
             className={`flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
               !sidebarOpen && 'justify-center'
-            } text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20`}
+            } text-white/90 hover:bg-white/10`}
             title={!sidebarOpen ? 'Logout' : undefined}
           >
             <LogOut size={20} className="shrink-0" />
@@ -418,7 +445,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             href="/"
             className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
               !sidebarOpen && 'justify-center'
-            } text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-gray-300`}
+            } text-white/70 hover:bg-white/10 hover:text-white`}
             title={!sidebarOpen ? 'Back to site' : undefined}
           >
             <ArrowLeft size={20} className="shrink-0" />
@@ -431,17 +458,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className={`flex-1 transition-all duration-300 ${sidebarOpen ? 'ml-64' : 'ml-20'}`}>
         {/* Top Navbar - With dark mode support */}
         <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm sticky top-0 z-40 transition-colors duration-300">
-          <div className="flex flex-col px-4 sm:px-6">
-            {/* System Title - Adinas General Hospital */}
-            <div className="flex items-center justify-center py-2 bg-[#2A3380]/5 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-700 transition-colors duration-300">
-              <h1 className="text-sm font-bold text-[#2A3380] dark:text-white tracking-wider uppercase flex items-center gap-2">
-                <Hospital className="w-4 h-4" />
-                Adinas General Hospital - Management System
-              </h1>
-            </div>
-            
-            {/* Navbar Content */}
-            <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between gap-4 px-4 sm:px-6 h-16">
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => setMobileMenuOpen(true)}
@@ -458,16 +475,55 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     {getPageDescription()}
                   </p>
                 </div>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleSearchClick();
+                  }}
+                  className="hidden md:block w-full max-w-md"
+                >
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      onFocus={handleSearchClick}
+                      placeholder="Search patients, appointments, doctors..."
+                      className="w-full rounded-full border border-gray-200 bg-gray-50 pl-10 pr-4 py-2 text-sm text-gray-700 placeholder-gray-400 focus:border-[#0e7490] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0e7490]/20"
+                    />
+                  </div>
+                </form>
               </div>
 
               <div className="flex items-center gap-2 sm:gap-4">
-                {/* Search Icon */}
+                {/* Search Icon (mobile) */}
                 <button
                   onClick={handleSearchClick}
-                  className="search-trigger p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                  className="search-trigger md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                   aria-label="Search"
                 >
                   <Search size={20} className="text-gray-600 dark:text-gray-300" />
+                </button>
+
+                {/* Language Selector */}
+                <button
+                  onClick={() => setLanguage(language === 'en' ? 'am' : 'en')}
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-full border border-gray-200 bg-gray-50 text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors"
+                  aria-label="Change language"
+                >
+                  <Languages size={16} />
+                  <span>{language === 'en' ? 'EN' : 'አማ'}</span>
+                </button>
+
+                {/* Messages */}
+                <button
+                  onClick={() => setNotificationOpen(true)}
+                  className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors relative"
+                  aria-label="Messages"
+                >
+                  <MessageCircle size={20} className="text-gray-600 dark:text-gray-300" />
+                  <span className="absolute top-1 right-1 w-4 h-4 bg-[#0e7490] text-white text-[9px] rounded-full flex items-center justify-center font-bold">2</span>
                 </button>
 
                 {/* Notification Bell - With dark mode support */}
@@ -492,7 +548,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         {unreadCount > 0 && (
                           <button 
                             onClick={markAllAsRead}
-                            className="text-[10px] text-[#2A3380] dark:text-[#4A5BCC] hover:text-[#1E3A8A] dark:hover:text-[#5B6BD8] font-bold"
+                            className="text-[10px] text-[#0F766E] dark:text-[#2DD4BF] hover:text-[#115E59] dark:hover:text-[#5EEAD4] font-bold"
                           >
                             Mark all read
                           </button>
@@ -502,7 +558,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       <div className="max-h-56 overflow-y-auto">
                         {notificationLoading ? (
                           <div className="px-3 py-4 text-center">
-                            <Loader2 className="w-5 h-5 text-[#2A3380] dark:text-[#4A5BCC] animate-spin mx-auto" />
+                            <Loader2 className="w-5 h-5 text-[#0F766E] dark:text-[#2DD4BF] animate-spin mx-auto" />
                           </div>
                         ) : notifications.length === 0 ? (
                           <div className="px-3 py-4 text-center">
@@ -515,12 +571,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                               key={notif.id}
                               onClick={() => markAsRead(notif.id)}
                               className={`px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer border-b border-gray-100 dark:border-gray-700 last:border-0 ${
-                                !notif.read ? 'bg-[#2A3380]/5 dark:bg-[#4A5BCC]/10' : ''
+                                !notif.read ? 'bg-[#0F766E]/5 dark:bg-[#2DD4BF]/10' : ''
                               }`}
                             >
                               <div className="flex items-start gap-2">
                                 {!notif.read && (
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#2A3380] dark:bg-[#4A5BCC] mt-1.5 flex-shrink-0"></span>
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E] dark:bg-[#2DD4BF] mt-1.5 flex-shrink-0"></span>
                                 )}
                                 <div className="flex-1 min-w-0">
                                   <p className="text-xs font-medium text-gray-800 dark:text-white truncate">{notif.title}</p>
@@ -535,7 +591,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       <div className="px-3 py-1.5 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
                         <Link
                           href="/admin/notifications"
-                          className="block text-center text-[10px] text-[#2A3380] dark:text-[#4A5BCC] hover:text-[#1E3A8A] dark:hover:text-[#5B6BD8] font-bold py-0.5"
+                          className="block text-center text-[10px] text-[#0F766E] dark:text-[#2DD4BF] hover:text-[#115E59] dark:hover:text-[#5EEAD4] font-bold py-0.5"
                           onClick={() => setNotificationOpen(false)}
                         >
                           View all
@@ -553,9 +609,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     aria-label="Profile menu"
                   >
                     <div className="relative">
-                      <div className="w-8 h-8 rounded-full bg-[#2A3380] dark:bg-[#4A5BCC] text-white flex items-center justify-center font-bold text-sm shadow-md">
+                      <div className="w-8 h-8 rounded-full bg-[#0e7490] text-white flex items-center justify-center font-bold text-sm shadow-md">
                         {getUserInitials()}
                       </div>
+                      <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white" />
                     </div>
                     <div className="hidden sm:block text-left">
                       <p className="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
@@ -571,7 +628,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       <div className="px-4 py-4 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
                         <div className="flex items-center gap-3">
                           <div className="relative">
-                            <div className="w-14 h-14 rounded-full bg-[#2A3380] dark:bg-[#4A5BCC] text-white flex items-center justify-center font-bold text-xl shadow-lg">
+                            <div className="w-14 h-14 rounded-full bg-[#0F766E] dark:bg-[#2DD4BF] text-white flex items-center justify-center font-bold text-xl shadow-lg">
                               {getUserInitials()}
                             </div>
                           </div>
@@ -619,7 +676,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 </div>
               </div>
             </div>
-          </div>
         </header>
 
         {/* Search Modal - With dark mode support */}
@@ -667,7 +723,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <div className="max-h-96 overflow-y-auto">
                 {searchLoading ? (
                   <div className="p-8 text-center">
-                    <Loader2 className="w-8 h-8 text-[#2A3380] dark:text-[#4A5BCC] animate-spin mx-auto mb-2" />
+                    <Loader2 className="w-8 h-8 text-[#0F766E] dark:text-[#2DD4BF] animate-spin mx-auto mb-2" />
                     <p className="text-sm text-gray-500 dark:text-gray-400">Searching...</p>
                   </div>
                 ) : searchResults.length > 0 ? (
@@ -678,7 +734,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         onClick={() => handleSearchResultClick(result)}
                         className="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-3 border-b border-gray-100 dark:border-gray-700 last:border-0"
                       >
-                        <div className="w-10 h-10 rounded-full bg-[#2A3380]/10 dark:bg-[#4A5BCC]/20 flex items-center justify-center text-[#2A3380] dark:text-[#4A5BCC] font-bold text-sm flex-shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-[#0F766E]/10 dark:bg-[#2DD4BF]/20 flex items-center justify-center text-[#0F766E] dark:text-[#2DD4BF] font-bold text-sm flex-shrink-0">
                           {result.type?.charAt(0) || 'R'}
                         </div>
                         <div className="flex-1 min-w-0">
@@ -721,7 +777,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       className="object-contain rounded-lg"
                     />
                   </div>
-                  <span className="text-lg font-bold text-[#2A3380] dark:text-white">Adinas Admin</span>
+                  <span className="text-lg font-bold text-[#0F766E] dark:text-white">Adinas Admin</span>
                 </div>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
@@ -741,7 +797,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       onClick={() => setMobileMenuOpen(false)}
                       className={`flex items-center w-full px-4 py-3 rounded-lg text-sm font-medium transition-all ${
                         isActive
-                          ? 'bg-[#2A3380] dark:bg-[#4A5BCC] text-white'
+                          ? 'bg-[#0F766E] dark:bg-[#2DD4BF] text-white'
                           : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white'
                       }`}
                     >
@@ -781,7 +837,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         )}
 
         {/* Page Content */}
-        <main className="p-4 sm:p-6 lg:p-8 bg-gray-50 dark:bg-gray-900 min-h-screen transition-colors duration-300">
+        <main className="p-4 sm:p-6 lg:p-8 bg-[#f8fafc] min-h-screen transition-colors duration-300">
           {children}
         </main>
       </div>

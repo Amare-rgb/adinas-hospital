@@ -125,7 +125,7 @@ export default function AdminSettingsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className={`w-8 h-8 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'} animate-spin`} />
+        <Loader2 className={`w-8 h-8 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'} animate-spin`} />
       </div>
     );
   }
@@ -141,8 +141,8 @@ export default function AdminSettingsPage() {
           onClick={loadSettings}
           className={`mt-4 px-4 py-2 text-white rounded-lg transition-colors
             ${isDark 
-              ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-              : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+              ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+              : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
         >
           Retry
         </button>
@@ -156,7 +156,7 @@ export default function AdminSettingsPage() {
       <div className="flex items-center justify-between mb-6">
         <h1 className={`text-2xl font-bold flex items-center gap-2 transition-colors duration-300
           ${isDark ? 'text-white' : 'text-gray-900'}`}>
-          <Building2 className={`w-6 h-6 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+          <Building2 className={`w-6 h-6 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
           Hospital Settings
         </h1>
       </div>
@@ -209,9 +209,9 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.hospitalName || ''}
                 onChange={(e) => handleChange('hospitalName', e.target.value)}
-                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380] focus:border-transparent transition-colors duration-300
+                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent transition-colors duration-300
                   ${isDark 
-                    ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#4A5BCC]' 
+                    ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#2DD4BF]' 
                     : 'bg-white border-gray-300 text-gray-900'}`}
               />
             </div>
@@ -224,9 +224,9 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.hospitalAddress || ''}
                 onChange={(e) => handleChange('hospitalAddress', e.target.value)}
-                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380] focus:border-transparent transition-colors duration-300
+                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent transition-colors duration-300
                   ${isDark 
-                    ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#4A5BCC]' 
+                    ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#2DD4BF]' 
                     : 'bg-white border-gray-300 text-gray-900'}`}
               />
             </div>
@@ -240,9 +240,9 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.hospitalPhone || ''}
                   onChange={(e) => handleChange('hospitalPhone', e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380] focus:border-transparent transition-colors duration-300
+                  className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent transition-colors duration-300
                     ${isDark 
-                      ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#4A5BCC]' 
+                      ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#2DD4BF]' 
                       : 'bg-white border-gray-300 text-gray-900'}`}
                 />
               </div>
@@ -255,9 +255,9 @@ export default function AdminSettingsPage() {
                   type="email"
                   value={settings.hospitalEmail || ''}
                   onChange={(e) => handleChange('hospitalEmail', e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380] focus:border-transparent transition-colors duration-300
+                  className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent transition-colors duration-300
                     ${isDark 
-                      ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#4A5BCC]' 
+                      ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#2DD4BF]' 
                       : 'bg-white border-gray-300 text-gray-900'}`}
                 />
               </div>
@@ -272,16 +272,16 @@ export default function AdminSettingsPage() {
             : 'bg-white border-gray-200'}`}>
           <h2 className={`text-lg font-semibold mb-4 flex items-center gap-2 transition-colors duration-300
             ${isDark ? 'text-white' : 'text-gray-900'}`}>
-            <Clock className={`w-5 h-5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+            <Clock className={`w-5 h-5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
             Working Hours
           </h2>
           <textarea
             rows={3}
             value={settings.clinicHours || ''}
             onChange={(e) => handleChange('clinicHours', e.target.value)}
-            className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380] focus:border-transparent transition-colors duration-300
+            className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent transition-colors duration-300
               ${isDark 
-                ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#4A5BCC] placeholder-gray-400' 
+                ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#2DD4BF] placeholder-gray-400' 
                 : 'bg-white border-gray-300 text-gray-900'}`}
             placeholder="Enter working hours..."
           />
@@ -294,7 +294,7 @@ export default function AdminSettingsPage() {
             : 'bg-white border-gray-200'}`}>
           <h2 className={`text-lg font-semibold mb-4 flex items-center gap-2 transition-colors duration-300
             ${isDark ? 'text-white' : 'text-gray-900'}`}>
-            <DollarSign className={`w-5 h-5 ${isDark ? 'text-[#4A5BCC]' : 'text-[#2A3380]'}`} />
+            <DollarSign className={`w-5 h-5 ${isDark ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}`} />
             Currency & Timezone
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -307,9 +307,9 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.currency || 'ETB'}
                 onChange={(e) => handleChange('currency', e.target.value)}
-                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380] focus:border-transparent transition-colors duration-300
+                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent transition-colors duration-300
                   ${isDark 
-                    ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#4A5BCC]' 
+                    ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#2DD4BF]' 
                     : 'bg-white border-gray-300 text-gray-900'}`}
               />
             </div>
@@ -322,9 +322,9 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.timezone || ''}
                 onChange={(e) => handleChange('timezone', e.target.value)}
-                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#2A3380] focus:border-transparent transition-colors duration-300
+                className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[#0F766E] focus:border-transparent transition-colors duration-300
                   ${isDark 
-                    ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#4A5BCC]' 
+                    ? 'bg-gray-700 border-gray-600 text-white focus:ring-[#2DD4BF]' 
                     : 'bg-white border-gray-300 text-gray-900'}`}
               />
             </div>
@@ -338,8 +338,8 @@ export default function AdminSettingsPage() {
             disabled={saving}
             className={`px-6 py-2.5 text-white font-medium rounded-lg transition-colors flex items-center gap-2 disabled:opacity-50 shadow-sm hover:shadow-md
               ${isDark 
-                ? 'bg-[#4A5BCC] hover:bg-[#5B6BD8]' 
-                : 'bg-[#2A3380] hover:bg-[#1E3A8A]'}`}
+                ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4]' 
+                : 'bg-[#0F766E] hover:bg-[#115E59]'}`}
           >
             {saving ? (
               <>
